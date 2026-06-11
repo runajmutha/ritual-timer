@@ -3,970 +3,898 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#000000">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Atomic">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="application-name" content="Atomic">
-  <meta name="msapplication-TileColor" content="#0a0a0a">
-  <meta name="msapplication-navbutton-color" content="#0a0a0a">
-  <title>Atomic — Identity System</title>
+  <title>ATOMIC — Identity Battleground</title>
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-primary: #0a0a0a;
-      --bg-secondary: #121212;
-      --bg-tertiary: #1a1a1a;
-      --bg-hover: #262626;
-      --text-primary: #ffffff;
-      --text-secondary: #8a8a8a;
-      --text-tertiary: #595959;
-      --accent: #f5f5f5;
-      --accent-active: #ffffff;
-      --danger: #8b4545;
-      --success: #45734f;
-      --success-light: #5a9b64;
-      --stroke: #262626;
-      --dot-empty: #262626;
-      --dot-filled: #ffffff;
-      --dot-glow: rgba(255, 255, 255, 0.15);
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+      --primary: #00ff00;
+      --primary-dark: #00cc00;
+      --secondary: #ff00ff;
+      --secondary-dark: #cc00cc;
+      --accent: #00ffff;
+      --danger: #ff0066;
+      --success: #00ff00;
+      --bg: #000000;
+      --bg-alt: #0a0a0a;
+      --bg-secondary: #1a1a1a;
+      --text: #ffffff;
+      --text-dim: #888888;
+      --neon-glow: 0 0 20px;
+      --neon-shadow: 0 0 40px;
     }
-    
+
     * {
       -webkit-tap-highlight-color: transparent;
       -webkit-touch-callout: none;
       -webkit-user-select: none;
       user-select: none;
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    
+
     html, body {
       height: 100%;
+      background: #000000;
+      color: var(--text);
+      font-family: 'Space Mono', monospace;
       overflow: hidden;
-      background: var(--bg-primary);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      color: var(--text-primary);
-      overscroll-behavior: none;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
-    
+
     body {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: max(env(safe-area-inset-top), 16px) 24px max(env(safe-area-inset-bottom), 16px);
+      padding: env(safe-area-inset-top) 20px env(safe-area-inset-bottom);
+      background: linear-gradient(135deg, #000000 0%, #0a0a1a 50%, #000000 100%);
+      animation: ambient-pulse 8s ease-in-out infinite;
     }
-    
-    .font-mono {
-      font-family: 'JetBrains Mono', 'SF Mono', monospace;
+
+    @keyframes ambient-pulse {
+      0%, 100% { background: linear-gradient(135deg, #000000 0%, #0a0a1a 50%, #000000 100%); }
+      50% { background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2a 50%, #0a0a1a 100%); }
     }
-    
-    .timer-display {
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      font-weight: 300;
+
+    @keyframes neon-flicker {
+      0%, 100% { text-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary), 0 0 60px var(--primary); }
+      50% { text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary); }
     }
-    
-    /* Dot Indicator Styles */
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--dot-empty);
-      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    @keyframes cyber-glitch {
+      0%, 100% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(-2px, -2px); }
+      60% { transform: translate(2px, 2px); }
+      80% { transform: translate(2px, -2px); }
+    }
+
+    @keyframes pulse-in {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary), inset 0 0 20px rgba(0,255,0,0.1); }
+      50% { box-shadow: 0 0 40px var(--primary), 0 0 80px var(--primary), inset 0 0 40px rgba(0,255,0,0.2); }
+    }
+
+    @keyframes matrix-fall {
+      0% { transform: translateY(-100%); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(100%); opacity: 0; }
+    }
+
+    @keyframes ring-rotate {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.1); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes cyber-pop {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
       position: relative;
-      box-shadow: 0 0 0 2px var(--bg-primary);
     }
-    
-    .dot.filled {
-      background: var(--dot-filled);
-      box-shadow: 0 0 12px var(--dot-glow), 0 0 0 2px var(--bg-primary);
+
+    /* ONBOARDING */
+    #onboardingPanel {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(45deg, #000 0%, #0a0a1a 25%, #1a0a2a 50%, #0a0a1a 75%, #000 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 1;
+      pointer-events: auto;
     }
-    
-    .dot.filled::before {
-      content: '';
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      border: 1px solid var(--dot-glow);
+
+    #onboardingPanel.hidden {
       opacity: 0;
-      animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+      pointer-events: none;
     }
-    
-    @keyframes ping {
-      0% { opacity: 1; transform: scale(1); }
-      75% { opacity: 0; transform: scale(1.4); }
-      100% { opacity: 0; transform: scale(1.4); }
+
+    .onboard-content {
+      text-align: center;
+      animation: pulse-in 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
-    
-    /* Button Styles */
-    .btn-primary {
-      background: var(--text-primary);
-      color: var(--bg-primary);
-      border: none;
-      transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      touch-action: manipulation;
-      font-weight: 600;
-      letter-spacing: 0.5px;
+
+    .onboard-content h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.5em;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--primary);
+      text-shadow: 0 0 20px var(--primary), 0 0 40px var(--secondary);
+      margin-bottom: 10px;
+      letter-spacing: 3px;
+      animation: neon-flicker 2s ease-in-out infinite;
+    }
+
+    .onboard-subtitle {
+      font-size: 0.9em;
+      color: var(--accent);
+      text-shadow: 0 0 10px var(--accent);
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+    }
+
+    .identity-field {
+      margin: 40px 0;
+    }
+
+    #identityInput {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: 'Space Mono', monospace;
+      font-size: 1.2em;
+      text-align: center;
+      padding: 12px 20px;
+      width: 100%;
+      max-width: 300px;
+      outline: none;
+      caret-color: var(--secondary);
+      text-shadow: 0 0 10px var(--primary);
+      transition: all 0.3s;
+    }
+
+    #identityInput::placeholder {
+      color: var(--text-dim);
+      text-shadow: none;
+    }
+
+    #identityInput:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 20px var(--secondary), 0 0 40px var(--secondary), inset 0 0 10px rgba(255,0,255,0.1);
+    }
+
+    .btn {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9em;
+      font-weight: 700;
+      padding: 12px 30px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      text-shadow: 0 0 10px var(--primary);
+      box-shadow: 0 0 20px var(--primary);
       position: relative;
       overflow: hidden;
+      max-width: 300px;
+      margin: 10px auto;
+      display: block;
+      width: 100%;
     }
-    
-    .btn-primary::before {
+
+    .btn::before {
       content: '';
       position: absolute;
       top: 0;
       left: -100%;
       width: 100%;
       height: 100%;
-      background: rgba(255, 255, 255, 0.1);
-      transition: left 0.3s ease;
+      background: linear-gradient(90deg, transparent, rgba(0,255,0,0.3), transparent);
+      transition: left 0.5s;
+      z-index: -1;
     }
-    
-    .btn-primary:active {
-      background: var(--accent);
-      transform: scale(0.96);
+
+    .btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 0 40px var(--primary), 0 0 80px var(--secondary), inset 0 0 20px rgba(0,255,0,0.3);
+      text-shadow: 0 0 20px var(--primary), 0 0 40px var(--secondary);
     }
-    
-    .btn-primary:active::before {
+
+    .btn:active::before {
       left: 100%;
     }
-    
-    .btn-danger {
-      background: transparent;
-      border: 1.5px solid var(--danger);
-      color: var(--danger);
-      opacity: 0.6;
-      transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      touch-action: manipulation;
-      font-weight: 500;
+
+    .btn.secondary {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      box-shadow: 0 0 20px var(--secondary);
+      text-shadow: 0 0 10px var(--secondary);
     }
-    
-    .btn-danger:active {
-      opacity: 1;
-      background: rgba(139, 69, 69, 0.1);
-      transform: scale(0.96);
+
+    .btn.secondary:active {
+      box-shadow: 0 0 40px var(--secondary), 0 0 80px var(--primary), inset 0 0 20px rgba(255,0,255,0.3);
+      text-shadow: 0 0 20px var(--secondary), 0 0 40px var(--primary);
     }
-    
-    .btn-ghost {
-      background: transparent;
-      border: 1.5px solid var(--stroke);
-      color: var(--text-secondary);
-      transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      touch-action: manipulation;
-      font-weight: 500;
+
+    /* MAIN APP */
+    #app {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
     }
-    
-    .btn-ghost:active {
-      border-color: var(--text-primary);
-      color: var(--text-primary);
-      background: var(--bg-hover);
-      transform: scale(0.96);
+
+    #app.hidden {
+      display: none;
     }
-    
-    .btn-ghost.active {
-      border-color: var(--accent-active);
-      color: var(--text-primary);
-      background: var(--bg-hover);
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 2px solid var(--primary);
+      box-shadow: 0 0 20px rgba(0,255,0,0.5);
     }
-    
-    /* Session Row */
-    .session-row {
-      border-bottom: 1px solid var(--stroke);
-      transition: all 0.2s ease;
-    }
-    
-    .session-row:last-child {
-      border-bottom: none;
-    }
-    
-    .session-row:active {
-      background: var(--bg-hover);
-    }
-    
-    /* Hidden Panel */
-    .hidden-panel {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    
-    .hidden-panel.open {
-      max-height: 800px;
-    }
-    
-    /* Progress Ring */
-    .progress-ring {
-      transform: rotate(-90deg);
-      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.05));
-    }
-    
-    .progress-ring-circle {
-      transition: stroke-dashoffset 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      will-change: stroke-dashoffset;
-    }
-    
-    /* Animations */
-    @keyframes fadeInScale {
-      from {
-        opacity: 0;
-        transform: scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-    
-    @keyframes slideUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
-    }
-    
-    @keyframes pop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.15); }
-      100% { transform: scale(1); }
-    }
-    
-    @keyframes shimmer {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
-    }
-    
-    @keyframes flicker {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.75; }
-    }
-    
-    .animate-in {
-      animation: fadeInScale 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-    }
-    
-    .animate-pulse {
-      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }
-    
-    .animate-pop {
-      animation: pop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    }
-    
-    /* Modal */
-    .reason-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 10, 10, 0.98);
-      backdrop-filter: blur(12px);
+
+    .header-left {
       display: flex;
       align-items: center;
+      gap: 15px;
+    }
+
+    .header-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5em;
+      font-weight: 900;
+      color: var(--primary);
+      text-shadow: 0 0 10px var(--primary);
+      letter-spacing: 2px;
+    }
+
+    .streak-display {
+      font-size: 1.8em;
+      animation: pulse-in 0.5s;
+    }
+
+    .control-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.8em;
+      transition: all 0.3s;
+      text-shadow: 0 0 5px var(--accent);
+    }
+
+    .icon-btn:active {
+      box-shadow: 0 0 20px var(--accent), inset 0 0 10px rgba(0,255,255,0.2);
+      transform: scale(0.9);
+    }
+
+    /* TIMER SECTION */
+    .timer-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
       justify-content: center;
-      z-index: 50;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
+      align-items: center;
+      gap: 40px;
+      padding: 40px 20px;
+      position: relative;
     }
-    
-    .reason-modal.active {
-      opacity: 1;
-      pointer-events: auto;
+
+    .timer-ring {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      animation: ring-rotate 20s linear infinite;
     }
-    
-    .reason-btn {
-      background: var(--bg-secondary);
-      border: 1.5px solid var(--stroke);
-      color: var(--text-secondary);
-      transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      touch-action: manipulation;
-      font-weight: 500;
+
+    .timer-ring svg {
+      filter: drop-shadow(0 0 30px var(--primary));
     }
-    
-    .reason-btn:active {
+
+    .timer-ring circle {
+      stroke: var(--primary);
+      stroke-width: 2;
+      fill: none;
+      filter: drop-shadow(0 0 20px var(--primary));
+    }
+
+    .timer-ring .progress-circle {
+      stroke: var(--secondary);
+      filter: drop-shadow(0 0 40px var(--secondary));
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .timer-display {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    #timerDisplay {
+      font-size: 4.5em;
+      font-weight: 900;
+      color: var(--primary);
+      text-shadow: 0 0 30px var(--primary), 0 0 60px var(--secondary);
+      letter-spacing: -2px;
+      animation: neon-flicker 1s ease-in-out infinite;
+    }
+
+    #timerStatus {
+      font-size: 0.7em;
+      color: var(--accent);
+      text-shadow: 0 0 10px var(--accent);
+      margin-top: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .intent-field {
+      width: 100%;
+      max-width: 350px;
+    }
+
+    #intentInput {
+      width: 100%;
+      background: rgba(0,255,0,0.05);
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: 'Space Mono', monospace;
+      padding: 12px 20px;
+      text-align: center;
+      outline: none;
+      transition: all 0.3s;
+      text-shadow: 0 0 10px var(--primary);
+    }
+
+    #intentInput::placeholder {
+      color: var(--text-dim);
+    }
+
+    #intentInput:focus {
+      box-shadow: 0 0 20px var(--primary), inset 0 0 10px rgba(0,255,0,0.1);
+      border-color: var(--secondary);
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .btn-start {
+      padding: 16px 30px;
+      font-size: 1em;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-quick {
+      padding: 12px 20px;
+      font-size: 0.85em;
+      border-color: var(--accent);
+      color: var(--accent);
+      text-shadow: 0 0 10px var(--accent);
+      box-shadow: 0 0 15px var(--accent);
+    }
+
+    .btn-danger {
       border-color: var(--danger);
       color: var(--danger);
-      background: rgba(139, 69, 69, 0.1);
-      transform: scale(0.96);
+      text-shadow: 0 0 10px var(--danger);
+      box-shadow: 0 0 15px var(--danger);
+      display: none;
     }
-    
-    /* Settings Panel */
-    .settings-panel {
+
+    .btn-danger.show {
+      display: block;
+    }
+
+    /* STATS PANEL */
+    .stats-section {
+      padding: 20px;
+      border-top: 2px solid var(--primary);
+      box-shadow: 0 0 20px rgba(0,255,0,0.3);
+      overflow-y: auto;
+      max-height: 200px;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px;
+      border-bottom: 1px solid rgba(0,255,0,0.2);
+      font-size: 0.9em;
+    }
+
+    .stat-label {
+      color: var(--accent);
+      text-shadow: 0 0 5px var(--accent);
+    }
+
+    .stat-value {
+      color: var(--primary);
+      font-weight: 700;
+      text-shadow: 0 0 10px var(--primary);
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* ACHIEVEMENTS */
+    .achievements {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+      gap: 10px;
+      padding: 15px;
+      background: rgba(0,255,0,0.05);
+      border: 2px solid var(--primary);
+      border-radius: 5px;
+      margin: 15px 0;
+    }
+
+    .achievement {
+      text-align: center;
+      padding: 10px;
+      border: 1px solid var(--text-dim);
+      opacity: 0.3;
+      transition: all 0.3s;
+      font-size: 0.7em;
+    }
+
+    .achievement.unlocked {
+      border-color: var(--success);
+      opacity: 1;
+      box-shadow: 0 0 15px var(--success);
+      text-shadow: 0 0 10px var(--success);
+      animation: cyber-pop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    /* MODAL */
+    .modal {
       position: fixed;
       inset: 0;
-      background: var(--bg-primary);
-      z-index: 40;
-      transform: translateY(100%);
-      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      background: rgba(0,0,0,0.95);
       display: flex;
-      flex-direction: column;
-      padding: max(env(safe-area-inset-top), 16px) 24px max(env(safe-area-inset-bottom), 16px);
-      will-change: transform;
-    }
-    
-    .settings-panel.open {
-      transform: translateY(0);
-    }
-    
-    /* Onboarding */
-    .onboarding-panel {
-      position: fixed;
-      inset: 0;
-      background: var(--bg-primary);
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: max(env(safe-area-inset-top), 32px) 32px max(env(safe-area-inset-bottom), 32px);
-      opacity: 1;
-      pointer-events: auto;
-      transition: opacity 0.4s ease;
-    }
-    
-    .onboarding-panel.hidden {
+      z-index: 200;
+      backdrop-filter: blur(5px);
       opacity: 0;
       pointer-events: none;
+      transition: opacity 0.3s;
     }
-    
-    .onboarding-content {
-      animation: slideUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    .modal.active {
+      opacity: 1;
+      pointer-events: auto;
     }
-    
-    /* Input Styles */
-    .identity-input {
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid var(--stroke);
-      color: var(--text-primary);
+
+    .modal-content {
+      border: 2px solid var(--secondary);
+      padding: 30px 20px;
       text-align: center;
-      font-size: 1.125rem;
-      padding: 12px 8px;
-      width: 100%;
-      max-width: 280px;
-      outline: none;
-      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      caret-color: var(--accent);
-      font-weight: 500;
+      box-shadow: 0 0 40px var(--secondary), inset 0 0 20px rgba(255,0,255,0.1);
+      animation: pulse-in 0.5s;
+      max-width: 300px;
     }
-    
-    .identity-input:focus {
-      border-color: var(--text-primary);
-      transform: scaleX(1.02);
+
+    .modal-content h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--secondary);
+      text-shadow: 0 0 20px var(--secondary);
+      margin-bottom: 20px;
+      letter-spacing: 2px;
     }
-    
-    .identity-input::placeholder {
-      color: var(--text-tertiary);
-      font-weight: 400;
+
+    .modal-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
     }
-    
-    /* Text Input */
-    #intentInput {
+
+    .modal-btn {
       background: transparent;
-      border: none;
-      border-bottom: 1.5px solid var(--stroke);
-      color: var(--text-primary);
-      text-align: center;
-      font-size: 0.95rem;
-      padding: 12px 8px;
-      width: 100%;
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      padding: 10px 20px;
+      cursor: pointer;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85em;
+      transition: all 0.3s;
+      text-shadow: 0 0 5px var(--secondary);
+    }
+
+    .modal-btn:active {
+      box-shadow: 0 0 20px var(--secondary), inset 0 0 10px rgba(255,0,255,0.2);
+      transform: scale(0.95);
+    }
+
+    /* PANELS */
+    .panel {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #000 0%, #0a0a1a 100%);
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 20px;
+      overflow-y: auto;
+    }
+
+    .panel.open {
+      transform: translateY(0);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 15px;
+    }
+
+    .panel-title {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--primary);
+      text-shadow: 0 0 15px var(--primary);
+      font-size: 1.3em;
+      letter-spacing: 2px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 1.2em;
+      transition: all 0.3s;
+    }
+
+    .close-btn:active {
+      box-shadow: 0 0 15px var(--accent);
+      transform: scale(0.9);
+    }
+
+    .panel-section {
+      margin-bottom: 30px;
+    }
+
+    .section-label {
+      font-size: 0.85em;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+      text-shadow: 0 0 5px var(--accent);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-group input,
+    .input-group select {
+      background: rgba(0,255,0,0.05);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 10px;
+      font-family: 'Space Mono', monospace;
       outline: none;
-      transition: all 0.3s ease;
-      caret-color: var(--accent);
+      text-shadow: 0 0 5px var(--primary);
     }
-    
-    #intentInput:focus {
-      border-color: var(--text-secondary);
+
+    .input-group input::placeholder {
+      color: var(--text-dim);
     }
-    
-    #intentInput::placeholder {
-      color: var(--text-tertiary);
-    }
-    
-    /* Slider */
+
     .slider {
-      -webkit-appearance: none;
-      appearance: none;
+      width: 100%;
       height: 3px;
-      background: var(--stroke);
+      background: var(--primary);
       border-radius: 2px;
       outline: none;
-      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
     }
-    
+
     .slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: var(--text-primary);
+      background: var(--secondary);
       cursor: pointer;
-      border: 3px solid var(--bg-primary);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-      transition: all 0.2s ease;
+      box-shadow: 0 0 15px var(--secondary);
     }
-    
-    .slider::-webkit-slider-thumb:active {
-      transform: scale(1.2);
-    }
-    
+
     .slider::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: var(--text-primary);
+      background: var(--secondary);
       cursor: pointer;
-      border: 3px solid var(--bg-primary);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-      transition: all 0.2s ease;
+      box-shadow: 0 0 15px var(--secondary);
+      border: none;
     }
-    
-    /* Content Styles */
-    .no-sessions {
-      color: var(--text-tertiary);
-      font-style: italic;
-      font-size: 0.9rem;
+
+    /* ANIMATIONS */
+    @keyframes matrix-code {
+      0% { transform: translateY(-20px); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(20px); opacity: 0; }
     }
-    
-    .streak-flame {
-      font-size: 1.6rem;
-      display: inline-block;
-      animation: flicker 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    .matrix-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
     }
-    
-    .date-header {
-      color: var(--text-tertiary);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      font-weight: 600;
+
+    .matrix-char {
+      position: absolute;
+      font-family: 'Courier New', monospace;
+      color: rgba(0,255,0,0.1);
+      font-size: 1.2em;
+      animation: matrix-code 4s linear infinite;
     }
-    
-    .identity-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--stroke);
-      font-size: 0.7rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.05em;
-      font-weight: 600;
-      backdrop-filter: blur(8px);
-    }
-    
-    .compound-days {
-      font-variant-numeric: tabular-nums;
-      font-weight: 600;
-    }
-    
-    .missed-day {
-      color: var(--text-tertiary);
-      opacity: 0.5;
-    }
-    
-    .plateau-message {
-      font-size: 0.8rem;
-      color: var(--text-tertiary);
-      font-style: italic;
-      line-height: 1.6;
-      letter-spacing: 0.3px;
-    }
-    
-    .analytics-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--stroke);
-      border-radius: 8px;
-      padding: 16px;
-      margin: 8px 0;
-      font-size: 0.85rem;
-      transition: all 0.25s ease;
-    }
-    
-    .analytics-card:active {
-      background: var(--bg-hover);
-      transform: scale(0.98);
-    }
-    
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: var(--bg-tertiary);
-      font-size: 0.65rem;
-      color: var(--text-secondary);
-      margin: 3px 3px 3px 0;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
-    }
-    
-    .badge.unlocked {
-      background: var(--success);
-      color: #ffffff;
-      border-color: var(--success-light);
-      box-shadow: 0 2px 6px rgba(69, 115, 79, 0.2);
-    }
-    
-    /* Header */
-    header {
-      width: 100%;
-      animation: slideUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both;
-    }
-    
-    /* Typography */
-    h2 {
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-    
-    h3 {
-      font-weight: 600;
-      letter-spacing: -0.005em;
-    }
-    
-    p {
-      letter-spacing: 0.3px;
-    }
-    
-    /* Responsive */
+
+    /* RESPONSIVE */
     @media (max-width: 480px) {
-      body {
-        padding-left: 16px;
-        padding-right: 16px;
+      #timerDisplay {
+        font-size: 3em;
       }
-      
-      .container {
-        width: 100%;
+
+      .timer-ring {
+        width: 220px;
+        height: 220px;
       }
-    }
-    
-    /* Print styles */
-    @media print {
-      body {
-        display: none;
-      }
-    }
-    
-    /* Dark mode support (already dark, but future-proof) */
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg-primary: #0a0a0a;
-      }
-    }
-    
-    /* Reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+
+      .onboard-content h1 {
+        font-size: 2.5em;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Onboarding: Identity First -->
-  <div id="onboardingPanel" class="onboarding-panel">
-    <div class="onboarding-content text-center max-w-xs">
-      <div class="mb-4">
-        <span class="text-xs tracking-widest font-semibold uppercase opacity-60">Atomic</span>
-      </div>
-      <h2 class="text-3xl font-light mb-3 tracking-tight">
-        Who are you<br>becoming?
-      </h2>
-      <p class="text-sm mb-10 leading-relaxed opacity-70" style="color: var(--text-secondary);">
-        Every action you take is a vote for the type of person you wish to become.
-      </p>
+  <div class="matrix-bg" id="matrixBg"></div>
+  
+  <!-- ONBOARDING -->
+  <div id="onboardingPanel">
+    <div class="onboard-content">
+      <h1>⚔️ ATOMIC</h1>
+      <p class="onboard-subtitle">Identity Battleground v2.0</p>
       
-      <div class="mb-10">
-        <input 
-          type="text" 
-          id="identityInput" 
-          placeholder="e.g., writer, coder, artist" 
-          class="identity-input"
-          autocomplete="off"
-          autocorrect="off"
-          spellcheck="false"
-        >
+      <div class="identity-field">
+        <input type="text" id="identityInput" placeholder="Who will you become? (e.g., WARRIOR, CODER, AUTHOR)">
       </div>
       
-      <button id="startJourneyBtn" class="btn-primary py-4 px-8 rounded-lg text-sm font-semibold tracking-wider uppercase w-full max-w-xs mb-4">
-        Start the System
-      </button>
-      
-      <p class="text-xs opacity-50">
-        No goals. Just daily votes.
-      </p>
+      <button id="startBtn" class="btn">▶ Initialize System</button>
+      <button id="demoBtn" class="btn secondary">≈ Load Demo Data</button>
     </div>
   </div>
 
-  <!-- Main App Container -->
-  <div id="app" class="w-full max-w-md h-full flex flex-col relative hidden" style="animation: fadeInScale 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s both;">
-    
-    <!-- Header -->
-    <header class="flex items-center justify-between py-4 px-2" style="animation: slideUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both;">
-      <div class="flex items-center gap-3">
-        <span class="text-xs font-semibold tracking-widest uppercase opacity-60">Atomic</span>
-        <div id="streakBadge" class="hidden" style="display: inline-flex; align-items: center; gap: 4px;">
-          <span class="streak-flame">🔥</span>
-          <span id="streakCount" class="text-xs font-mono font-semibold" style="color: #d4a574; letter-spacing: 1px;">0</span>
-        </div>
+  <!-- MAIN APP -->
+  <div id="app" class="container hidden">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-left">
+        <div class="header-title">⚔️ ATOMIC</div>
+        <div class="streak-display" id="streakDisplay">🔥 0</div>
       </div>
-      <div class="flex items-center gap-2">
-        <div id="identityBadge" class="identity-badge hidden">
-          <span id="identityLabel" style="font-size: 0.7rem;">I am a</span>
-        </div>
-        <button id="statsBtn" class="p-2.5 -mr-1 rounded-lg transition-all hover:bg-opacity-50" style="color: var(--text-secondary);" title="Analytics">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="3 3 7 7 4 14 14 14 20 8"></polyline>
-          </svg>
-        </button>
-        <button id="settingsBtn" class="p-2.5 -mr-1 rounded-lg transition-all hover:bg-opacity-50" style="color: var(--text-secondary);" title="Settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m5.08 0l4.24-4.24M1 12h6m6 0h6m-1.78 7.78l-4.24-4.24m-5.08 0l-4.24 4.24"></path>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Stats Row -->
-    <div class="flex justify-center gap-8 py-2 mb-2" style="animation: slideUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s both;">
-      <div class="text-center">
-        <div id="totalDays" class="compound-days text-lg font-mono" style="color: var(--text-primary);">0</div>
-        <div class="text-xs mt-0.5 opacity-60">days active</div>
-      </div>
-      <div class="w-px opacity-20"></div>
-      <div class="text-center">
-        <div id="totalVotes" class="compound-days text-lg font-mono" style="color: var(--text-primary);">0</div>
-        <div class="text-xs mt-0.5 opacity-60">votes cast</div>
+      <div class="control-btns">
+        <button class="icon-btn" id="statsBtn" title="Stats">📊</button>
+        <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
       </div>
     </div>
 
-    <!-- Progress Dots -->
-    <div class="flex justify-center gap-3 py-4" style="animation: slideUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s both;">
-      <div class="dot" id="dot0"></div>
-      <div class="dot" id="dot1"></div>
-      <div class="dot" id="dot2"></div>
-      <div class="dot" id="dot3"></div>
-    </div>
-
-    <!-- Timer Section -->
-    <main class="flex-1 flex flex-col items-center justify-center px-4">
-      
-      <!-- Timer Circle -->
-      <div class="relative mb-10" style="animation: slideUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.25s both;">
-        <svg width="260" height="260" viewBox="0 0 260 260" class="progress-ring">
-          <circle
-            cx="130"
-            cy="130"
-            r="120"
-            fill="none"
-            stroke="var(--stroke)"
-            stroke-width="1.5"
-            opacity="0.5"
-          />
-          <circle
-            id="progressCircle"
-            cx="130"
-            cy="130"
-            r="120"
-            fill="none"
-            stroke="var(--text-primary)"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-dasharray="753.98"
-            stroke-dashoffset="0"
-            class="progress-ring-circle"
-            style="opacity: 0.25;"
-          />
+    <!-- MAIN TIMER AREA -->
+    <div class="timer-section">
+      <div class="timer-ring">
+        <svg width="300" height="300" viewBox="0 0 300 300">
+          <circle cx="150" cy="150" r="140" opacity="0.2" stroke-width="1"/>
+          <circle id="progressCircle" cx="150" cy="150" r="140" 
+                  stroke-dasharray="879.6" stroke-dashoffset="879.6" 
+                  class="progress-circle" stroke-width="3"/>
         </svg>
-        
-        <div class="absolute inset-0 flex flex-col items-center justify-center">
-          <div id="timerDisplay" class="timer-display font-mono text-6xl tracking-tight" style="color: var(--text-primary);">
-            25:00
-          </div>
-          <div id="timerStatus" class="text-xs mt-3 tracking-widest font-semibold uppercase opacity-50">
-            Ready
-          </div>
+        <div class="timer-display">
+          <div id="timerDisplay">25:00</div>
+          <div id="timerStatus">READY</div>
         </div>
       </div>
 
-      <!-- Intent Input -->
-      <div id="intentSection" class="w-full max-w-xs mb-8" style="animation: slideUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s both;">
-        <input 
-          type="text" 
-          id="intentInput" 
-          placeholder="What vote are you casting?" 
-          autocomplete="off"
-          autocorrect="off"
-          spellcheck="false"
-        >
+      <div class="intent-field">
+        <input type="text" id="intentInput" placeholder="What are you voting for?">
       </div>
 
-      <!-- Controls -->
-      <div id="controls" class="flex flex-col items-center gap-2.5 w-full max-w-xs" style="animation: slideUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s both;">
-        <button id="startBtn" class="btn-primary w-full py-4 px-6 rounded-lg text-sm font-semibold tracking-wider uppercase">
-          Cast Your Vote
-        </button>
-        <button id="quickBtn" class="btn-ghost w-full py-3 px-6 rounded-lg text-xs tracking-wider font-semibold uppercase">
-          Quick 5min
-        </button>
-        <button id="abandonBtn" class="btn-danger w-full py-3 px-6 rounded-lg text-xs tracking-wider font-semibold uppercase hidden">
-          Skip This Vote
-        </button>
-      </div>
-
-      <!-- Active Session Info -->
-      <div id="activeInfo" class="hidden mt-8 text-center">
-        <div id="activeIntent" class="text-sm mb-1 font-medium" style="color: var(--text-secondary);"></div>
-        <div class="text-xs animate-pulse opacity-60">System running</div>
-      </div>
-    </main>
-
-    <!-- Plateau Message -->
-    <div class="px-6 py-3 text-center">
-      <p id="plateauMessage" class="plateau-message">
-        "The most powerful outcomes are delayed."
-      </p>
-    </div>
-
-    <!-- Today's Log (Collapsible) -->
-    <div class="px-4 pb-4">
-      <button id="toggleLog" class="w-full flex items-center justify-between py-3 border-t border-[#262626] hover:opacity-70 transition-opacity">
-        <span class="text-xs tracking-widest font-semibold uppercase opacity-60">Today's Votes</span>
-        <svg id="logArrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-secondary); transition: transform 0.3s ease;">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </button>
-      
-      <div id="logPanel" class="hidden-panel">
-        <div id="logList" class="py-2">
-          <div class="no-sessions text-center py-6 text-sm">No votes cast today</div>
-        </div>
+      <div class="controls">
+        <button id="castBtn" class="btn btn-start">⚡ CAST VOTE</button>
+        <button id="quickBtn" class="btn btn-quick">⚡ QUICK 5min</button>
+        <button id="abandonBtn" class="btn btn-danger">✗ ABORT MISSION</button>
       </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="py-3 text-center">
-      <span id="dailyQuote" class="text-xs opacity-60" style="line-height: 1.5;"></span>
-    </footer>
-  </div>
-
-  <!-- Abandon Reason Modal -->
-  <div id="reasonModal" class="reason-modal">
-    <div class="w-full max-w-xs px-6">
-      <h3 class="text-sm font-semibold text-center mb-6 tracking-widest uppercase opacity-80">Why skip this vote?</h3>
-      <div class="flex flex-col gap-2.5">
-        <button class="reason-btn py-3 px-4 rounded-lg text-sm" data-reason="resistance">Resistance won today</button>
-        <button class="reason-btn py-3 px-4 rounded-lg text-sm" data-reason="interruption">External interruption</button>
-        <button class="reason-btn py-3 px-4 rounded-lg text-sm" data-reason="complete">Vote already cast</button>
-        <button class="reason-btn py-3 px-4 rounded-lg text-sm" data-reason="other">Other</button>
+    <!-- QUICK STATS -->
+    <div class="stats-section">
+      <div class="stat-item">
+        <span class="stat-label">TOTAL VOTES:</span>
+        <span class="stat-value" id="totalVotes">0</span>
       </div>
-      <button id="cancelAbandon" class="w-full mt-6 py-3 text-xs tracking-widest font-semibold uppercase opacity-60 hover:opacity-100 transition-opacity">
-        Cancel
-      </button>
+      <div class="stat-item">
+        <span class="stat-label">DAYS ACTIVE:</span>
+        <span class="stat-value" id="totalDays">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">COMPLETION RATE:</span>
+        <span class="stat-value" id="completionRate">0%</span>
+      </div>
+      <div class="achievements" id="achievements"></div>
     </div>
   </div>
 
-  <!-- Analytics Panel -->
-  <div id="analyticsPanel" class="settings-panel">
-    <div class="flex items-center justify-between py-4 mb-2">
-      <h2 class="text-sm font-semibold tracking-widest uppercase">Your Stats</h2>
-      <button id="closeAnalytics" class="p-2.5 -mr-2 rounded-lg hover:bg-opacity-50 transition-all" style="color: var(--text-secondary);">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <div class="flex-1 overflow-y-auto space-y-3">
-      <div class="analytics-card">
-        <div class="text-xs font-semibold uppercase opacity-60 mb-2">This Week</div>
-        <div id="weekVotes" class="text-2xl font-mono font-semibold">0 votes</div>
-        <div id="weekDays" class="text-xs opacity-60 mt-1">across 0 days</div>
-      </div>
-
-      <div class="analytics-card">
-        <div class="text-xs font-semibold uppercase opacity-60 mb-2">This Month</div>
-        <div id="monthVotes" class="text-2xl font-mono font-semibold">0 votes</div>
-        <div id="monthDays" class="text-xs opacity-60 mt-1">across 0 days</div>
-      </div>
-
-      <div class="analytics-card">
-        <div class="text-xs font-semibold uppercase opacity-60 mb-2">Completion Rate</div>
-        <div id="completionRate" class="text-2xl font-mono font-semibold">0%</div>
-        <div class="text-xs opacity-60 mt-1">of attempted sessions</div>
-      </div>
-
-      <div class="analytics-card">
-        <div class="text-xs font-semibold uppercase opacity-60 mb-3">Achievements</div>
-        <div id="achievementsList" class="space-y-1">
-          <span class="badge">Start Voting 🎯</span>
-        </div>
-      </div>
-
-      <div class="analytics-card">
-        <div class="text-xs font-semibold uppercase opacity-60 mb-3">Peak Times</div>
-        <div id="topTimes" class="text-xs opacity-60">
-          <div>Cast votes to see patterns</div>
-        </div>
+  <!-- ABANDON MODAL -->
+  <div id="abandonModal" class="modal">
+    <div class="modal-content">
+      <h3>MISSION ABORT?</h3>
+      <p style="color: var(--accent); margin: 15px 0; font-size: 0.9em;">Why are you backing down?</p>
+      <div class="modal-buttons">
+        <button class="modal-btn" data-reason="resistance">Resistance</button>
+        <button class="modal-btn" data-reason="distraction">Distraction</button>
+        <button class="modal-btn" data-reason="completed">Already Won</button>
+        <button class="modal-btn" data-reason="other">Other Reason</button>
+        <button class="modal-btn" style="border-color: var(--primary); color: var(--primary); margin-top: 10px;" id="cancelAbort">⚡ KEEP FIGHTING</button>
       </div>
     </div>
   </div>
 
-  <!-- Settings Panel -->
-  <div id="settingsPanel" class="settings-panel">
-    <div class="flex items-center justify-between py-4 mb-2">
-      <h2 class="text-sm font-semibold tracking-widest uppercase">System Settings</h2>
-      <button id="closeSettings" class="p-2.5 -mr-2 rounded-lg hover:bg-opacity-50 transition-all" style="color: var(--text-secondary);">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
+  <!-- STATS PANEL -->
+  <div id="statsPanel" class="panel">
+    <div class="panel-header">
+      <div class="panel-title">BATTLE STATS</div>
+      <button class="close-btn" id="closeStats">✕</button>
     </div>
 
-    <div class="flex-1 overflow-y-auto space-y-8">
-      <!-- Identity Edit -->
-      <div>
-        <label class="text-xs tracking-widest font-semibold uppercase block mb-3 opacity-60">Your Identity</label>
-        <input 
-          type="text" 
-          id="settingsIdentity" 
-          class="w-full bg-transparent text-sm py-3 px-4 border border-[#262626] rounded-lg focus:border-[#737373] outline-none transition-colors"
-          style="color: var(--text-primary); caret-color: var(--accent);"
-          autocomplete="off"
-          autocorrect="off"
-          spellcheck="false"
-        >
-        <p class="text-xs mt-2 opacity-60">Change who you are becoming.</p>
+    <div class="panel-section">
+      <div class="section-label">THIS WEEK</div>
+      <div class="stat-item">
+        <span class="stat-label">Votes:</span>
+        <span class="stat-value" id="weekVotes">0</span>
       </div>
+      <div class="stat-item">
+        <span class="stat-label">Active Days:</span>
+        <span class="stat-value" id="weekDays">0</span>
+      </div>
+    </div>
 
-      <!-- Duration Setting -->
-      <div>
-        <label class="text-xs tracking-widest font-semibold uppercase block mb-3 opacity-60">Vote Duration</label>
-        <div class="flex items-center justify-between mb-4">
-          <span class="text-2xl font-mono font-semibold" id="durationValue">25</span>
-          <span class="text-xs opacity-60 font-semibold">MINUTES</span>
-        </div>
-        <input type="range" id="durationSlider" min="5" max="90" step="5" value="25" class="slider w-full">
-        <div class="flex justify-between mt-2 text-xs opacity-60 font-semibold">
-          <span>5m</span>
-          <span>90m</span>
-        </div>
-        <p class="text-xs mt-3 opacity-60">Small votes compound. Even 5 minutes counts.</p>
+    <div class="panel-section">
+      <div class="section-label">THIS MONTH</div>
+      <div class="stat-item">
+        <span class="stat-label">Votes:</span>
+        <span class="stat-value" id="monthVotes">0</span>
       </div>
+      <div class="stat-item">
+        <span class="stat-label">Active Days:</span>
+        <span class="stat-value" id="monthDays">0</span>
+      </div>
+    </div>
 
-      <!-- Daily Goal -->
-      <div>
-        <label class="text-xs tracking-widest font-semibold uppercase block mb-3 opacity-60">Daily Votes</label>
-        <div class="flex items-center gap-3">
-          <button class="goal-btn btn-ghost py-2 px-4 text-sm rounded-lg" data-goal="2">2</button>
-          <button class="goal-btn btn-ghost py-2 px-4 text-sm rounded-lg" data-goal="3">3</button>
-          <button class="goal-btn btn-ghost active py-2 px-4 text-sm rounded-lg" data-goal="4">4</button>
-        </div>
-      </div>
+    <div class="panel-section">
+      <div class="section-label">YOUR LEGEND</div>
+      <div id="achievementsFull" class="achievements"></div>
+    </div>
 
-      <!-- Sound Notification -->
-      <div>
-        <label class="text-xs tracking-widest font-semibold uppercase block mb-3 opacity-60">Notifications</label>
-        <div class="flex items-center gap-3">
-          <input type="checkbox" id="soundToggle" checked class="w-4 h-4 accent-white">
-          <label for="soundToggle" class="text-sm opacity-70">Sound on completion</label>
-        </div>
+    <div class="panel-section">
+      <div class="section-label">BATTLE LOG</div>
+      <div id="battleLog" style="max-height: 300px; overflow-y: auto;">
+        <p style="color: var(--text-dim); font-size: 0.85em;">No battles recorded today</p>
       </div>
+    </div>
+  </div>
 
-      <!-- Data Management -->
-      <div>
-        <label class="text-xs tracking-widest font-semibold uppercase block mb-3 opacity-60">System Data</label>
-        <div class="flex flex-col gap-2">
-          <button id="exportBtn" class="btn-ghost py-3 px-4 text-sm rounded-lg text-left">
-            Export Backup (JSON)
-          </button>
-          <button id="importBtn" class="btn-ghost py-3 px-4 text-sm rounded-lg text-left">
-            Import Backup
-          </button>
-          <button id="resetIdentityBtn" class="btn-ghost py-3 px-4 text-sm rounded-lg text-left" style="color: var(--danger); border-color: var(--danger); opacity: 0.6;">
-            Reset Identity
-          </button>
-          <button id="clearBtn" class="btn-ghost py-3 px-4 text-sm rounded-lg text-left" style="color: var(--danger); border-color: var(--danger); opacity: 0.6;">
-            Clear All Data
-          </button>
-        </div>
-        <input type="file" id="importFile" accept=".json" class="hidden">
-      </div>
+  <!-- SETTINGS PANEL -->
+  <div id="settingsPanel" class="panel">
+    <div class="panel-header">
+      <div class="panel-title">SYSTEM CONFIG</div>
+      <button class="close-btn" id="closeSettings">✕</button>
+    </div>
 
-      <!-- About -->
-      <div class="pt-4 pb-4">
-        <p class="text-xs leading-relaxed opacity-60">
-          <strong>Atomic — Identity System</strong><br><br>
-          Built on James Clear's Atomic Habits principles: Systems > Goals, Identity > Outcomes.<br><br>
-          Every vote counts. Every day compounds.
-        </p>
+    <div class="panel-section">
+      <div class="section-label">IDENTITY</div>
+      <div class="input-group">
+        <input type="text" id="settingsIdentity" placeholder="Your warrior name...">
+        <p style="color: var(--text-dim); font-size: 0.8em; margin-top: 5px;">What identity are you voting for?</p>
       </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">BATTLE DURATION</div>
+      <p style="color: var(--primary); text-align: center; font-size: 1.5em; margin-bottom: 15px;" id="durationDisplay">25</p>
+      <input type="range" class="slider" id="durationSlider" min="5" max="90" step="5" value="25">
+      <p style="color: var(--text-dim); font-size: 0.8em; margin-top: 10px;">Deploy time: 5min - 90min</p>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">AUDIO SYSTEM</div>
+      <label style="display: flex; align-items: center; gap: 10px; color: var(--accent);">
+        <input type="checkbox" id="soundToggle" checked>
+        Victory sound on completion
+      </label>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">DATA VAULT</div>
+      <button class="btn" id="exportBtn" style="font-size: 0.85em;">📦 EXPORT DATA</button>
+      <button class="btn" id="importBtn" style="font-size: 0.85em; margin-top: 10px;">📂 IMPORT DATA</button>
+      <button class="btn" id="clearBtn" style="font-size: 0.85em; margin-top: 10px; border-color: var(--danger); color: var(--danger);">🗑️ RESET SYSTEM</button>
+      <input type="file" id="importFile" accept=".json" style="display: none;">
     </div>
   </div>
 
   <script>
-    // ============================================
-    // ATOMIC APP v2 — Enhanced Identity System
-    // ============================================
-    
-    const STORAGE_KEY = 'atomic_system_v2';
-    const DEFAULT_DURATION = 25;
-    const MAX_BLOCKS = 4;
-    
-    const quotes = [
-      "You do not rise to the level of your goals. You fall to the level of your systems.",
-      "Every action you take is a vote for the type of person you wish to become.",
-      "The most powerful outcomes are delayed.",
-      "Success is the product of daily habits—not once-in-a-lifetime transformations.",
-      "Good habits make time your ally.",
-      "You are not born with preset beliefs. Every belief is learned and conditioned through experience.",
-      "The goal is not to run a marathon. The goal is to become a runner.",
-      "When nothing seems to help, I go and look at a stonecutter hammering away at his rock.",
-      "Habits are the compound interest of self-improvement.",
-      "Small changes often appear to make no difference until you cross a critical threshold."
-    ];
+    // ═══════════════════════════════════════════════════════════════════
+    // ATOMIC v2 — IDENTITY BATTLEGROUND
+    // ═══════════════════════════════════════════════════════════════════
 
-    const plateauMessages = [
-      "The most powerful outcomes are delayed.",
-      "Your work is not wasted; it is just being stored.",
-      "All big things come from small beginnings.",
-      "Mastery requires patience.",
-      "The Plateau of Latent Potential is where real growth happens."
-    ];
+    const STORAGE_KEY = 'atomic_battleground_v2';
+    const CIRCUMFERENCE = 879.6;
 
-    // State
+    // STATE MANAGEMENT
     let state = {
       identity: '',
       sessions: [],
       settings: {
-        duration: DEFAULT_DURATION,
-        dailyGoal: 4,
+        duration: 25,
         soundEnabled: true
       },
       timer: {
@@ -975,137 +903,112 @@
         endTime: null,
         remaining: 0,
         intent: '',
-        intervalId: null
+        animationId: null
       },
       firstLaunch: true
     };
 
-    // DOM Elements
+    // DOM ELEMENTS
     const onboardingPanel = document.getElementById('onboardingPanel');
     const app = document.getElementById('app');
     const identityInput = document.getElementById('identityInput');
-    const startJourneyBtn = document.getElementById('startJourneyBtn');
-    const identityBadge = document.getElementById('identityBadge');
-    const identityLabel = document.getElementById('identityLabel');
+    const startBtn = document.getElementById('startBtn');
+    const demoBtn = document.getElementById('demoBtn');
+    const castBtn = document.getElementById('castBtn');
+    const quickBtn = document.getElementById('quickBtn');
+    const abandonBtn = document.getElementById('abandonBtn');
     const timerDisplay = document.getElementById('timerDisplay');
     const timerStatus = document.getElementById('timerStatus');
     const progressCircle = document.getElementById('progressCircle');
-    const startBtn = document.getElementById('startBtn');
-    const quickBtn = document.getElementById('quickBtn');
-    const abandonBtn = document.getElementById('abandonBtn');
     const intentInput = document.getElementById('intentInput');
-    const intentSection = document.getElementById('intentSection');
-    const activeInfo = document.getElementById('activeInfo');
-    const activeIntent = document.getElementById('activeIntent');
-    const dots = [
-      document.getElementById('dot0'),
-      document.getElementById('dot1'),
-      document.getElementById('dot2'),
-      document.getElementById('dot3')
-    ];
-    const logList = document.getElementById('logList');
-    const toggleLog = document.getElementById('toggleLog');
-    const logPanel = document.getElementById('logPanel');
-    const logArrow = document.getElementById('logArrow');
-    const reasonModal = document.getElementById('reasonModal');
-    const cancelAbandon = document.getElementById('cancelAbandon');
-    const totalDays = document.getElementById('totalDays');
-    const totalVotes = document.getElementById('totalVotes');
-    const plateauMessage = document.getElementById('plateauMessage');
-    const dailyQuote = document.getElementById('dailyQuote');
     const statsBtn = document.getElementById('statsBtn');
     const settingsBtn = document.getElementById('settingsBtn');
-    const analyticsPanel = document.getElementById('analyticsPanel');
+    const statsPanel = document.getElementById('statsPanel');
     const settingsPanel = document.getElementById('settingsPanel');
-    const closeAnalytics = document.getElementById('closeAnalytics');
+    const closeStats = document.getElementById('closeStats');
     const closeSettings = document.getElementById('closeSettings');
+    const abandonModal = document.getElementById('abandonModal');
+    const cancelAbort = document.getElementById('cancelAbort');
     const settingsIdentity = document.getElementById('settingsIdentity');
     const durationSlider = document.getElementById('durationSlider');
-    const durationValue = document.getElementById('durationValue');
-    const goalBtns = document.querySelectorAll('.goal-btn');
+    const durationDisplay = document.getElementById('durationDisplay');
     const soundToggle = document.getElementById('soundToggle');
     const exportBtn = document.getElementById('exportBtn');
     const importBtn = document.getElementById('importBtn');
     const importFile = document.getElementById('importFile');
     const clearBtn = document.getElementById('clearBtn');
-    const resetIdentityBtn = document.getElementById('resetIdentityBtn');
-    const streakBadge = document.getElementById('streakBadge');
-    const streakCount = document.getElementById('streakCount');
+    const totalVotes = document.getElementById('totalVotes');
+    const totalDays = document.getElementById('totalDays');
+    const completionRate = document.getElementById('completionRate');
+    const streakDisplay = document.getElementById('streakDisplay');
     const weekVotes = document.getElementById('weekVotes');
     const weekDays = document.getElementById('weekDays');
     const monthVotes = document.getElementById('monthVotes');
     const monthDays = document.getElementById('monthDays');
-    const completionRate = document.getElementById('completionRate');
-    const achievementsList = document.getElementById('achievementsList');
+    const achievements = document.getElementById('achievements');
+    const achievementsFull = document.getElementById('achievementsFull');
+    const battleLog = document.getElementById('battleLog');
+    const matrixBg = document.getElementById('matrixBg');
 
-    const CIRCUMFERENCE = 753.98;
-
-    // ============================================
-    // Haptic Feedback
-    // ============================================
-    
-    function haptic(strength = 'medium') {
-      if (!navigator.vibrate) return;
-      const patterns = {
-        light: 10,
-        medium: 20,
-        heavy: 40,
-        success: [10, 20, 10]
-      };
-      navigator.vibrate(patterns[strength] || strength);
+    // MATRIX BACKGROUND ANIMATION
+    function generateMatrix() {
+      const chars = '01アイウエオカキクケコサシスセソタチツテト';
+      const cols = Math.ceil(window.innerWidth / 30);
+      
+      for (let i = 0; i < cols; i++) {
+        const char = document.createElement('div');
+        char.className = 'matrix-char';
+        char.textContent = chars[Math.floor(Math.random() * chars.length)];
+        char.style.left = Math.random() * 100 + '%';
+        char.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        char.style.animationDelay = Math.random() * 4 + 's';
+        matrixBg.appendChild(char);
+      }
     }
 
-    // ============================================
-    // Persistence
-    // ============================================
-    
+    // PERSISTENCE
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed.identity) state.identity = parsed.identity;
-          if (parsed.sessions && Array.isArray(parsed.sessions)) state.sessions = parsed.sessions;
-          if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
-          if (parsed.firstLaunch !== undefined) state.firstLaunch = parsed.firstLaunch;
+          state = { ...state, ...parsed };
         }
       } catch (e) {
-        console.error('Failed to load state:', e);
+        console.error('Load failed:', e);
       }
       
       const cutoff = Date.now() - (90 * 24 * 60 * 60 * 1000);
       state.sessions = state.sessions.filter(s => s.timestamp > cutoff);
-      cleanOldSessions();
     }
 
     function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // HAPTIC FEEDBACK
+    function haptic(ms = 20) {
+      if (navigator.vibrate) navigator.vibrate(ms);
+    }
+
+    // SOUND EFFECTS
+    function playSound(freq = 800, duration = 100) {
+      if (!state.settings.soundEnabled) return;
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          identity: state.identity,
-          sessions: state.sessions,
-          settings: state.settings,
-          firstLaunch: state.firstLaunch
-        }));
-      } catch (e) {
-        console.error('Failed to save state:', e);
-        alert('Storage full. Export and clear data to continue.');
-      }
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration / 1000);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + duration / 1000);
+      } catch (e) {}
     }
 
-    function cleanOldSessions() {
-      const today = new Date().toDateString();
-      state.sessions = state.sessions.filter(s => {
-        if (s.completed) return true;
-        const sessionDate = new Date(s.timestamp).toDateString();
-        return sessionDate === today;
-      });
-      saveState();
-    }
-
-    // ============================================
-    // Onboarding
-    // ============================================
-    
+    // UI UPDATES
     function showOnboarding() {
       onboardingPanel.classList.remove('hidden');
       app.classList.add('hidden');
@@ -1116,36 +1019,81 @@
       app.classList.remove('hidden');
       state.firstLaunch = false;
       saveState();
-      updateIdentityUI();
-      updateCompoundStats();
-      updateAnalytics();
-      haptic('light');
+      updateUI();
     }
 
-    function updateIdentityUI() {
-      if (state.identity) {
-        identityBadge.classList.remove('hidden');
-        identityLabel.textContent = `I am a ${state.identity}`;
-        settingsIdentity.value = state.identity;
-      }
+    function updateUI() {
+      updateStats();
+      updateAchievements();
+      updateBattleLog();
+      updateStreak();
+      settingsIdentity.value = state.identity;
     }
 
-    // ============================================
-    // Streak Tracking
-    // ============================================
-    
+    function updateStats() {
+      const completed = state.sessions.filter(s => s.completed);
+      const uniqueDays = new Set(completed.map(s => new Date(s.timestamp).toDateString())).size;
+      
+      totalVotes.textContent = completed.length;
+      totalDays.textContent = uniqueDays;
+      
+      const rate = state.sessions.length > 0 
+        ? Math.round((completed.length / state.sessions.length) * 100)
+        : 0;
+      completionRate.textContent = rate + '%';
+
+      // Week stats
+      const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+      const weekSessions = completed.filter(s => new Date(s.timestamp) > weekAgo);
+      const weekDaySet = new Set(weekSessions.map(s => new Date(s.timestamp).toDateString()));
+      weekVotes.textContent = weekSessions.length;
+      weekDays.textContent = weekDaySet.size;
+
+      // Month stats
+      const monthAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+      const monthSessions = completed.filter(s => new Date(s.timestamp) > monthAgo);
+      const monthDaySet = new Set(monthSessions.map(s => new Date(s.timestamp).toDateString()));
+      monthVotes.textContent = monthSessions.length;
+      monthDays.textContent = monthDaySet.size;
+    }
+
+    function updateAchievements() {
+      const badges = [
+        { name: '🎯 FIRST STRIKE', unlock: 1 },
+        { name: '🔥 ON FIRE', unlock: 5 },
+        { name: '👑 LEGEND', unlock: 10 },
+        { name: '💪 WARRIOR', unlock: 20 },
+        { name: '💎 UNBREAKABLE', unlock: 50 },
+        { name: '🌟 IMMORTAL', unlock: 100 }
+      ];
+
+      const completed = state.sessions.filter(s => s.completed).length;
+      const html = badges.map(b => {
+        const unlocked = completed >= b.unlock;
+        return `
+          <div class="achievement ${unlocked ? 'unlocked' : ''}">
+            <div>${b.name.split(' ')[0]}</div>
+            <div style="font-size: 0.6em; opacity: 0.7;">${b.unlock}</div>
+          </div>
+        `;
+      }).join('');
+
+      achievements.innerHTML = html;
+      achievementsFull.innerHTML = html;
+    }
+
     function updateStreak() {
       const today = new Date().toDateString();
-      const todayCompleted = state.sessions.filter(s => 
+      const todayCompleted = state.sessions.some(s => 
         s.completed && new Date(s.timestamp).toDateString() === today
-      ).length;
-      
-      if (todayCompleted === 0) {
-        streakBadge.classList.add('hidden');
+      );
+
+      if (!todayCompleted) {
+        streakDisplay.textContent = '🔥 0';
         return;
       }
 
-      let currentStreak = 1;
+      let streak = 1;
       let checkDate = new Date();
       
       for (let i = 1; i <= 365; i++) {
@@ -1156,245 +1104,126 @@
         );
         
         if (!hasSession) break;
-        currentStreak++;
+        streak++;
       }
-      
-      if (currentStreak > 0) {
-        streakBadge.classList.remove('hidden');
-        streakCount.textContent = currentStreak;
-      } else {
-        streakBadge.classList.add('hidden');
-      }
+
+      streakDisplay.textContent = `🔥 ${streak}`;
     }
 
-    // ============================================
-    // Analytics
-    // ============================================
-    
-    function updateAnalytics() {
-      const now = new Date();
-      const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-      const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-      
-      // Week stats
-      const weekSessions = state.sessions.filter(s => s.completed && new Date(s.timestamp) > weekAgo);
-      const weekDaySet = new Set(weekSessions.map(s => new Date(s.timestamp).toDateString()));
-      weekVotes.textContent = weekSessions.length + ' votes';
-      weekDays.textContent = `across ${weekDaySet.size} days`;
-      
-      // Month stats
-      const monthSessions = state.sessions.filter(s => s.completed && new Date(s.timestamp) > monthAgo);
-      const monthDaySet = new Set(monthSessions.map(s => new Date(s.timestamp).toDateString()));
-      monthVotes.textContent = monthSessions.length + ' votes';
-      monthDays.textContent = `across ${monthDaySet.size} days`;
-      
-      // Completion rate
-      const totalAttempted = state.sessions.filter(s => s.timestamp > monthAgo).length;
-      const completed = state.sessions.filter(s => s.completed && s.timestamp > monthAgo).length;
-      const rate = totalAttempted > 0 ? Math.round((completed / totalAttempted) * 100) : 0;
-      completionRate.textContent = rate + '%';
-      
-      // Achievements
-      const badges = [];
-      if (weekSessions.length >= 1) badges.push('First Vote 🎯');
-      if (weekSessions.length >= 5) badges.push('On Fire 🔥');
-      if (weekSessions.length >= 10) badges.push('Legend 👑');
-      if (monthDaySet.size >= 7) badges.push('Weekly Warrior 💪');
-      if (monthDaySet.size >= 20) badges.push('Unbreakable 💎');
-      
-      achievementsList.innerHTML = badges.length > 0 
-        ? badges.map(b => `<span class="badge unlocked">${b}</span>`).join('')
-        : '<span class="badge">Cast votes to unlock badges</span>';
-      
-      // Favorite times
-      const hourCounts = {};
-      weekSessions.forEach(s => {
-        const hour = new Date(s.timestamp).getHours();
-        hourCounts[hour] = (hourCounts[hour] || 0) + 1;
-      });
-      
-      const topHours = Object.entries(hourCounts)
-        .sort(([,a], [,b]) => b - a)
-        .slice(0, 3);
-      
-      const topTimesEl = document.getElementById('topTimes');
-      if (topHours.length > 0) {
-        topTimesEl.innerHTML = topHours.map(([hour, count]) => {
-          const timeStr = `${hour % 12 || 12}${hour < 12 ? 'am' : 'pm'}`;
-          return `<div style="opacity: ${0.6 + (count * 0.1)};">${timeStr} — ${count} vote${count > 1 ? 's' : ''}</div>`;
-        }).join('');
-      }
-      
-      updateStreak();
-    }
-
-    // ============================================
-    // Compound Stats
-    // ============================================
-    
-    function updateCompoundStats() {
-      const uniqueDays = new Set(
-        state.sessions.filter(s => s.completed).map(s => new Date(s.timestamp).toDateString())
-      ).size;
-      const totalComplete = state.sessions.filter(s => s.completed).length;
-      
-      totalDays.textContent = uniqueDays;
-      totalVotes.textContent = totalComplete;
-    }
-
-    // ============================================
-    // Dots Display
-    // ============================================
-    
-    function updateDots() {
+    function updateBattleLog() {
       const today = new Date().toDateString();
-      const todayVotes = state.sessions.filter(s => 
-        s.completed && new Date(s.timestamp).toDateString() === today
-      ).length;
-      
-      dots.forEach((dot, idx) => {
-        if (idx < todayVotes) {
-          dot.classList.add('filled');
-          dot.classList.add('animate-pop');
-          setTimeout(() => dot.classList.remove('animate-pop'), 500);
-        } else {
-          dot.classList.remove('filled');
-        }
-      });
-    }
+      const todaySessions = state.sessions.filter(s => 
+        new Date(s.timestamp).toDateString() === today
+      ).sort((a, b) => b.timestamp - a.timestamp);
 
-    // ============================================
-    // Log Display
-    // ============================================
-    
-    function updateLog() {
-      const today = new Date().toDateString();
-      const todaySessions = state.sessions.filter(s => new Date(s.timestamp).toDateString() === today);
-      
       if (todaySessions.length === 0) {
-        logList.innerHTML = '<div class="no-sessions text-center py-6 text-sm">No votes cast today</div>';
+        battleLog.innerHTML = '<p style="color: var(--text-dim); font-size: 0.85em;">No battles recorded today</p>';
         return;
       }
-      
-      logList.innerHTML = todaySessions.map(s => {
+
+      const html = todaySessions.map(s => {
         const time = new Date(s.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        const duration = s.duration || state.settings.duration;
-        const status = s.completed ? '✓' : '—';
-        const intent = s.intent || 'Unnamed vote';
-        
+        const status = s.completed ? '✓ WON' : '✗ LOST';
+        const statusColor = s.completed ? 'var(--success)' : 'var(--danger)';
         return `
-          <div class="session-row py-3 px-2">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs opacity-60">${time}</span>
-              <span class="text-xs font-semibold">${duration}min</span>
+          <div style="padding: 10px; border-bottom: 1px solid rgba(0,255,0,0.2); font-size: 0.85em;">
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--accent);">${time}</span>
+              <span style="color: ${statusColor}; font-weight: 700;">${status}</span>
             </div>
-            <div class="text-sm opacity-80">${intent}</div>
+            <div style="color: var(--text-dim); margin-top: 3px;">⚡ ${s.intent || 'Unnamed'} (${s.duration}min)</div>
           </div>
         `;
       }).join('');
+
+      battleLog.innerHTML = html;
     }
 
-    // ============================================
-    // Timer Logic
-    // ============================================
-    
+    // TIMER LOGIC
     function startTimer(duration = state.settings.duration) {
       const durationMs = duration * 60 * 1000;
       state.timer.active = true;
       state.timer.startTime = Date.now();
       state.timer.endTime = state.timer.startTime + durationMs;
-      state.timer.remaining = durationMs;
       state.timer.intent = intentInput.value;
-      
-      // Session tracking
-      const sessionId = Date.now();
+
       state.sessions.push({
-        id: sessionId,
+        id: Date.now(),
         timestamp: Date.now(),
         duration,
         intent: state.timer.intent,
         completed: false,
         abandoned: false
       });
-      
-      // Update UI
-      startBtn.classList.add('hidden');
-      quickBtn.classList.add('hidden');
-      abandonBtn.classList.remove('hidden');
-      intentSection.classList.add('hidden');
-      activeInfo.classList.remove('hidden');
-      activeIntent.textContent = state.timer.intent || 'Unnamed vote';
-      
-      haptic('medium');
+
+      castBtn.style.display = 'none';
+      quickBtn.style.display = 'none';
+      abandonBtn.classList.add('show');
+      intentInput.style.display = 'none';
+
+      haptic(50);
+      playSound(800, 50);
       updateTimer();
     }
 
     function updateTimer() {
       if (!state.timer.active) return;
-      
+
       const now = Date.now();
       const remaining = Math.max(0, state.timer.endTime - now);
       state.timer.remaining = remaining;
-      
+
       const minutes = Math.floor(remaining / 60000);
       const seconds = Math.floor((remaining % 60000) / 1000);
       timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-      timerStatus.textContent = 'Running';
-      
-      // Progress ring
+      timerStatus.textContent = 'BATTLE ACTIVE';
+
       const totalDuration = state.timer.endTime - state.timer.startTime;
       const progress = Math.max(0, 1 - (remaining / totalDuration));
-      const offset = CIRCUMFERENCE * (1 - progress);
-      progressCircle.style.strokeDashoffset = offset;
-      
+      progressCircle.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
+
       if (remaining <= 0) {
         completeSession();
       } else {
-        state.timer.intervalId = requestAnimationFrame(updateTimer);
+        state.timer.animationId = requestAnimationFrame(updateTimer);
       }
     }
 
     function completeSession() {
       state.timer.active = false;
-      cancelAnimationFrame(state.timer.intervalId);
-      
-      // Mark session as complete
+      cancelAnimationFrame(state.timer.animationId);
+
       const lastSession = state.sessions[state.sessions.length - 1];
-      if (lastSession) {
-        lastSession.completed = true;
-      }
-      
-      haptic('success');
-      if (state.settings.soundEnabled) {
-        playCompletionSound();
-      }
-      
+      if (lastSession) lastSession.completed = true;
+
+      haptic([50, 30, 50]);
+      playSound(1200, 100);
+      playSound(1600, 100);
+
       timerDisplay.textContent = '✓';
-      timerStatus.textContent = 'Completed!';
-      
+      timerStatus.textContent = 'VICTORY!';
+
       setTimeout(() => {
         resetTimer();
-        updateDots();
-        updateLog();
-        updateCompoundStats();
-        updateAnalytics();
+        updateUI();
         saveState();
-      }, 800);
+      }, 1000);
     }
 
-    function abandonSession(reason = null) {
+    function abandonSession(reason) {
       state.timer.active = false;
-      cancelAnimationFrame(state.timer.intervalId);
-      
+      cancelAnimationFrame(state.timer.animationId);
+
       const lastSession = state.sessions[state.sessions.length - 1];
       if (lastSession) {
         lastSession.abandoned = true;
         lastSession.abandonReason = reason;
       }
-      
-      haptic('light');
+
+      haptic(20);
+      playSound(400, 50);
       resetTimer();
-      updateLog();
+      updateUI();
       saveState();
     }
 
@@ -1405,257 +1234,175 @@
         endTime: null,
         remaining: 0,
         intent: '',
-        intervalId: null
+        animationId: null
       };
-      
+
       timerDisplay.textContent = '25:00';
-      timerStatus.textContent = 'Ready';
-      startBtn.classList.remove('hidden');
-      quickBtn.classList.remove('hidden');
-      abandonBtn.classList.add('hidden');
-      intentSection.classList.remove('hidden');
-      activeInfo.classList.add('hidden');
+      timerStatus.textContent = 'READY';
+      castBtn.style.display = 'block';
+      quickBtn.style.display = 'block';
+      abandonBtn.classList.remove('show');
+      intentInput.style.display = 'block';
       intentInput.value = '';
       progressCircle.style.strokeDashoffset = CIRCUMFERENCE;
     }
 
-    function playCompletionSound() {
-      try {
-        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        const now = audioContext.currentTime;
-        
-        // Quick success tone
-        const osc = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-        
-        osc.connect(gain);
-        gain.connect(audioContext.destination);
-        
-        osc.frequency.setValueAtTime(800, now);
-        osc.frequency.setValueAtTime(1000, now + 0.1);
-        gain.gain.setValueAtTime(0.1, now);
-        gain.gain.setValueAtTime(0, now + 0.2);
-        
-        osc.start(now);
-        osc.stop(now + 0.2);
-      } catch (e) {
-        console.log('Audio not available');
-      }
-    }
-
-    // ============================================
-    // Event Listeners
-    // ============================================
-    
-    startJourneyBtn.addEventListener('click', () => {
+    // EVENT LISTENERS
+    startBtn.addEventListener('click', () => {
       if (identityInput.value.trim()) {
-        state.identity = identityInput.value.trim();
+        state.identity = identityInput.value.trim().toUpperCase();
         saveState();
         hideOnboarding();
-      } else {
-        identityInput.focus();
-        haptic('light');
+        haptic(30);
       }
     });
 
-    identityInput.addEventListener('keypress', e => {
-      if (e.key === 'Enter') startJourneyBtn.click();
+    demoBtn.addEventListener('click', () => {
+      state.identity = 'WARRIOR';
+      const now = Date.now();
+      for (let i = 0; i < 15; i++) {
+        const time = now - (Math.random() * 7 * 24 * 60 * 60 * 1000);
+        state.sessions.push({
+          id: time,
+          timestamp: time,
+          duration: Math.random() > 0.5 ? 25 : 5,
+          intent: ['Writing code', 'Deep work', 'Meditation', 'Building', 'Learning'][Math.floor(Math.random() * 5)],
+          completed: Math.random() > 0.2,
+          abandoned: false
+        });
+      }
+      saveState();
+      hideOnboarding();
+      haptic(30);
     });
 
-    startBtn.addEventListener('click', () => {
-      if (!state.timer.active) {
-        startTimer(state.settings.duration);
-      }
+    castBtn.addEventListener('click', () => {
+      if (!state.timer.active) startTimer(state.settings.duration);
     });
 
     quickBtn.addEventListener('click', () => {
-      if (!state.timer.active) {
-        startTimer(5);
-      }
+      if (!state.timer.active) startTimer(5);
     });
 
     abandonBtn.addEventListener('click', () => {
-      reasonModal.classList.add('active');
-      haptic('light');
+      abandonModal.classList.add('active');
+      haptic(20);
     });
 
-    document.querySelectorAll('.reason-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const reason = btn.dataset.reason;
+    document.querySelectorAll('.modal-btn:not(#cancelAbort)').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const reason = e.target.dataset.reason;
         abandonSession(reason);
-        reasonModal.classList.remove('active');
+        abandonModal.classList.remove('active');
       });
     });
 
-    cancelAbandon.addEventListener('click', () => {
-      reasonModal.classList.remove('active');
-    });
-
-    toggleLog.addEventListener('click', () => {
-      logPanel.classList.toggle('open');
-      logArrow.style.transform = logPanel.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0)';
+    cancelAbort.addEventListener('click', () => {
+      abandonModal.classList.remove('active');
+      haptic(10);
     });
 
     statsBtn.addEventListener('click', () => {
-      analyticsPanel.classList.add('open');
-      haptic('light');
+      statsPanel.classList.add('open');
+      haptic(15);
     });
 
     settingsBtn.addEventListener('click', () => {
       settingsPanel.classList.add('open');
-      haptic('light');
+      haptic(15);
     });
 
-    closeAnalytics.addEventListener('click', () => {
-      analyticsPanel.classList.remove('open');
+    closeStats.addEventListener('click', () => {
+      statsPanel.classList.remove('open');
     });
 
     closeSettings.addEventListener('click', () => {
       settingsPanel.classList.remove('open');
     });
 
-    durationSlider.addEventListener('input', e => {
+    durationSlider.addEventListener('input', (e) => {
       state.settings.duration = parseInt(e.target.value);
-      durationValue.textContent = state.settings.duration;
+      durationDisplay.textContent = state.settings.duration;
       if (!state.timer.active) {
         timerDisplay.textContent = `${String(state.settings.duration).padStart(2, '0')}:00`;
       }
       saveState();
     });
 
-    soundToggle.addEventListener('change', e => {
+    soundToggle.addEventListener('change', (e) => {
       state.settings.soundEnabled = e.target.checked;
       saveState();
-      haptic('light');
     });
 
-    goalBtns.forEach(btn => {
-      btn.addEventListener('click', e => {
-        goalBtns.forEach(b => b.classList.remove('active'));
-        e.target.classList.add('active');
-        state.settings.dailyGoal = parseInt(e.target.dataset.goal);
-        saveState();
-        haptic('light');
-      });
-    });
-
-    settingsIdentity.addEventListener('change', e => {
-      state.identity = e.target.value;
+    settingsIdentity.addEventListener('change', (e) => {
+      state.identity = e.target.value.toUpperCase();
       saveState();
-      updateIdentityUI();
     });
 
     exportBtn.addEventListener('click', () => {
-      const data = {
-        identity: state.identity,
-        sessions: state.sessions,
-        settings: state.settings,
-        exportDate: new Date().toISOString()
-      };
-      
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const data = JSON.stringify(state, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `atomic-backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `atomic-${new Date().toISOString().split('T')[0]}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      haptic('light');
+      haptic(10);
     });
 
-    importBtn.addEventListener('click', () => {
-      importFile.click();
-    });
+    importBtn.addEventListener('click', () => importFile.click());
 
-    importFile.addEventListener('change', e => {
+    importFile.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       
       const reader = new FileReader();
-      reader.onload = event => {
+      reader.onload = (event) => {
         try {
           const data = JSON.parse(event.target.result);
-          if (data.sessions) state.sessions = data.sessions;
-          if (data.identity) state.identity = data.identity;
-          if (data.settings) state.settings = { ...state.settings, ...data.settings };
-          
+          state = { ...state, ...data };
           saveState();
-          updateIdentityUI();
-          updateCompoundStats();
-          updateAnalytics();
-          updateLog();
-          updateDots();
-          
-          alert('Backup imported successfully!');
-          haptic('success');
-        } catch (e) {
-          alert('Failed to import backup');
-          haptic('light');
+          updateUI();
+          alert('Data imported successfully!');
+          haptic(30);
+        } catch (err) {
+          alert('Import failed!');
+          haptic(50);
         }
       };
       reader.readAsText(file);
-      importFile.value = '';
-    });
-
-    resetIdentityBtn.addEventListener('click', () => {
-      if (confirm('Reset identity? Your stats will remain.')) {
-        state.identity = '';
-        settingsIdentity.value = '';
-        identityBadge.classList.add('hidden');
-        saveState();
-        haptic('light');
-      }
     });
 
     clearBtn.addEventListener('click', () => {
-      if (confirm('Clear all data? This cannot be undone.')) {
+      if (confirm('ERASE ALL DATA?')) {
+        localStorage.removeItem(STORAGE_KEY);
         state = {
           identity: '',
           sessions: [],
-          settings: { duration: DEFAULT_DURATION, dailyGoal: 4, soundEnabled: true },
-          timer: { active: false, startTime: null, endTime: null, remaining: 0, intent: '', intervalId: null },
+          settings: { duration: 25, soundEnabled: true },
+          timer: { active: false, startTime: null, endTime: null, remaining: 0, intent: '', animationId: null },
           firstLaunch: true
         };
-        localStorage.removeItem(STORAGE_KEY);
         showOnboarding();
-        haptic('light');
+        haptic(50);
       }
     });
 
-    // ============================================
-    // Initialization
-    // ============================================
+    // INIT
+    generateMatrix();
+    loadState();
     
-    function setDailyQuote() {
-      const quote = quotes[Math.floor(Math.random() * quotes.length)];
-      dailyQuote.textContent = `"${quote}"`;
+    if (state.firstLaunch || !state.identity) {
+      showOnboarding();
+    } else {
+      hideOnboarding();
     }
 
-    function setPlateauMessage() {
-      const msg = plateauMessages[Math.floor(Math.random() * plateauMessages.length)];
-      plateauMessage.textContent = `"${msg}"`;
+    // PWA
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
     }
-
-    function init() {
-      loadState();
-      
-      if (state.firstLaunch || !state.identity) {
-        showOnboarding();
-      } else {
-        hideOnboarding();
-      }
-      
-      setDailyQuote();
-      setPlateauMessage();
-      updateLog();
-      
-      // Register service worker
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
-      }
-    }
-
-    init();
   </script>
 </body>
 </html>
