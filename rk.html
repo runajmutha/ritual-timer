@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Atomic">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Atomic">
+  <meta name="msapplication-TileColor" content="#0a0a0a">
+  <meta name="msapplication-navbutton-color" content="#0a0a0a">
+  <title>Atomic</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #111111;
+      --bg-tertiary: #1a1a1a;
+      --text-primary: #e5e5e5;
+      --text-secondary: #737373;
+      --text-muted: #404040;
+      --accent: #d4d4d4;
+      --accent-active: #ffffff;
+      --danger: #7c3a3a;
+      --success: #3a5f3a;
+      --neutral: #525252;
+      --dot-empty: #262626;
+      --dot-filled: #e5e5e5;
+      --dot-glow: rgba(229, 229, 229, 0.12);
+    }
+    
+    * {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-primary);
+      font-family: 'Inter', sans-serif;
+      color: var(--text-primary);
+      overscroll-behavior: none;
+    }
+    
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+    }
+    
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--dot-empty);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+    
+    .dot.filled {
+      background: var(--dot-filled);
+      box-shadow: 0 0 16px var(--dot-glow);
+    }
+    
+    .dot.filled::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid var(--dot-glow);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    
+    .dot.filled::after {
+      opacity: 1;
+    }
+    
+    .btn-primary {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--text-muted);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+    
+    .btn-primary:active {
+      background: var(--bg-secondary);
+      border-color: var(--accent);
+      transform: scale(0.97);
+    }
+    
+    .btn-danger {
+      background: transparent;
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      opacity: 0.6;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+    
+    .btn-danger:active {
+      opacity: 1;
+      transform: scale(0.97);
+    }
+    
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--text-muted);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+    
+    .btn-ghost:active {
+      border-color: var(--accent);
+      color: var(--text-primary);
+      transform: scale(0.97);
+    }
+    
+    .session-row {
+      border-bottom: 1px solid var(--bg-tertiary);
+      transition: opacity 0.3s ease;
+    }
+    
+    .session-row:last-child {
+      border-bottom: none;
+    }
+    
+    .hidden-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .hidden-panel.open {
+      max-height: 400px;
+    }
+    
+    .progress-ring {
+      transform: rotate(-90deg);
+    }
+    
+    .progress-ring-circle {
+      transition: stroke-dashoffset 1s linear;
+    }
+    
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .animate-pulse-soft {
+      animation: pulse-soft 2s ease-in-out infinite;
+    }
+    
+    .reason-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.96);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    
+    .reason-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .reason-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--text-muted);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+    
+    .reason-btn:active {
+      border-color: var(--danger);
+      color: var(--danger);
+      transform: scale(0.97);
+    }
+    
+    .settings-panel {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-primary);
+      z-index: 40;
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+    }
+    
+    .settings-panel.open {
+      transform: translateY(0);
+    }
+    
+    .onboarding-panel {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-primary);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: env(safe-area-inset-top) 32px env(safe-area-inset-bottom);
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.4s ease;
+    }
+    
+    .onboarding-panel.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .identity-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--text-muted);
+      color: var(--text-primary);
+      text-align: center;
+      font-size: 1.125rem;
+      padding: 12px 8px;
+      width: 100%;
+      max-width: 280px;
+      outline: none;
+      transition: border-color 0.3s ease;
+      caret-color: var(--accent);
+    }
+    
+    .identity-input:focus {
+      border-color: var(--accent);
+    }
+    
+    .identity-input::placeholder {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+    
+    .slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 2px;
+      background: var(--bg-tertiary);
+      border-radius: 1px;
+      outline: none;
+    }
+    
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid var(--bg-primary);
+    }
+    
+    .slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid var(--bg-primary);
+    }
+    
+    .no-sessions {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    
+    .streak-flame {
+      color: #a39060;
+    }
+    
+    .date-header {
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    
+    .identity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--bg-tertiary);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+    
+    .compound-days {
+      font-variant-numeric: tabular-nums;
+    }
+    
+    .missed-day {
+      color: var(--neutral);
+      opacity: 0.5;
+    }
+    
+    .plateau-message {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <!-- Onboarding: Identity First -->
+  <div id="onboardingPanel" class="onboarding-panel">
+    <div class="text-center max-w-xs">
+      <div class="mb-2">
+        <span class="text-xs tracking-widest uppercase" style="color: var(--text-muted);">Atomic</span>
+      </div>
+      <h2 class="text-2xl font-light mb-3 tracking-tight" style="color: var(--text-primary);">
+        Who are you<br>becoming?
+      </h2>
+      <p class="text-sm mb-8 leading-relaxed" style="color: var(--text-secondary);">
+        Every action you take is a vote for the type of person you wish to become.
+      </p>
+      
+      <div class="mb-8">
+        <input 
+          type="text" 
+          id="identityInput" 
+          placeholder="e.g., writer, coder, artist" 
+          class="identity-input"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        >
+      </div>
+      
+      <button id="startJourneyBtn" class="btn-primary py-4 px-8 rounded-sm text-sm font-medium tracking-wider uppercase w-full max-w-xs">
+        Start the System
+      </button>
+      
+      <p class="mt-6 text-xs" style="color: var(--text-muted);">
+        No goals. Just daily votes.
+      </p>
+    </div>
+  </div>
+
+  <!-- Main App Container -->
+  <div id="app" class="w-full max-w-md h-full flex flex-col relative hidden">
+    
+    <!-- Header -->
+    <header class="flex items-center justify-between py-6 px-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-medium tracking-widest uppercase" style="color: var(--text-muted);">Atomic</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div id="identityBadge" class="identity-badge hidden">
+          <span id="identityLabel">I am a</span>
+        </div>
+        <button id="settingsBtn" class="p-2 -mr-2" style="color: var(--text-muted);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 1v6m0 6v6m4.22-10.22l4.24-4.24M6.34 17.66l-4.24 4.24M23 12h-6m-6 0H1m20.24 4.24l-4.24-4.24M6.34 6.34L2.1 2.1"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Compound Stats (Plateau-Aware) -->
+    <div class="flex justify-center gap-6 py-3 mb-2">
+      <div class="text-center">
+        <div id="totalDays" class="compound-days text-xl font-mono font-light" style="color: var(--text-primary);">0</div>
+        <div class="text-xs mt-1" style="color: var(--text-muted);">days active</div>
+      </div>
+      <div class="text-center">
+        <div id="totalVotes" class="compound-days text-xl font-mono font-light" style="color: var(--text-primary);">0</div>
+        <div class="text-xs mt-1" style="color: var(--text-muted);">votes cast</div>
+      </div>
+    </div>
+
+    <!-- Progress Dots (4 Laws: Make it Satisfying) -->
+    <div class="flex justify-center gap-4 py-4">
+      <div class="dot" id="dot0"></div>
+      <div class="dot" id="dot1"></div>
+      <div class="dot" id="dot2"></div>
+      <div class="dot" id="dot3"></div>
+    </div>
+
+    <!-- Timer Section -->
+    <main class="flex-1 flex flex-col items-center justify-center px-4">
+      
+      <!-- Timer Circle -->
+      <div class="relative mb-8">
+        <svg width="240" height="240" viewBox="0 0 240 240" class="progress-ring">
+          <circle
+            cx="120"
+            cy="120"
+            r="110"
+            fill="none"
+            stroke="var(--bg-tertiary)"
+            stroke-width="2"
+          />
+          <circle
+            id="progressCircle"
+            cx="120"
+            cy="120"
+            r="110"
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-dasharray="691.15"
+            stroke-dashoffset="0"
+            class="progress-ring-circle"
+            style="opacity: 0.3;"
+          />
+        </svg>
+        
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <div id="timerDisplay" class="timer-display font-mono text-5xl font-light tracking-tight" style="color: var(--text-primary);">
+            25:00
+          </div>
+          <div id="timerStatus" class="text-xs mt-2 tracking-widest uppercase" style="color: var(--text-muted);">
+            Ready
+          </div>
+        </div>
+      </div>
+
+      <!-- Identity Reminder (Make it Attractive) -->
+      <div id="identityReminder" class="text-center mb-6 hidden">
+        <p class="text-sm italic" style="color: var(--text-secondary);">
+          "Every session is a vote for<br>the person you wish to become."
+        </p>
+      </div>
+
+      <!-- Intent Input (Make it Obvious) -->
+      <div id="intentSection" class="w-full max-w-xs mb-6">
+        <input 
+          type="text" 
+          id="intentInput" 
+          placeholder="What vote are you casting today?" 
+          class="w-full bg-transparent text-center text-sm py-3 px-4 border-b border-[#262626] focus:border-[#737373] outline-none transition-colors"
+          style="color: var(--text-primary); caret-color: var(--accent);"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        >
+      </div>
+
+      <!-- Controls -->
+      <div id="controls" class="flex flex-col items-center gap-3 w-full max-w-xs">
+        <button id="startBtn" class="btn-primary w-full py-4 px-6 rounded-sm text-sm font-medium tracking-wider uppercase">
+          Cast Your Vote
+        </button>
+        <button id="abandonBtn" class="btn-danger w-full py-3 px-6 rounded-sm text-xs tracking-wider uppercase hidden">
+          Skip This Vote
+        </button>
+      </div>
+
+      <!-- Active Session Info -->
+      <div id="activeInfo" class="hidden mt-6 text-center">
+        <div id="activeIntent" class="text-sm mb-1" style="color: var(--text-secondary);"></div>
+        <div class="text-xs animate-pulse-soft" style="color: var(--text-muted);">System running</div>
+      </div>
+    </main>
+
+    <!-- Plateau Message -->
+    <div class="px-6 py-3 text-center">
+      <p id="plateauMessage" class="plateau-message">
+        "The most powerful outcomes are delayed."
+      </p>
+    </div>
+
+    <!-- Today's Log (Collapsible) -->
+    <div class="px-4 pb-4">
+      <button id="toggleLog" class="w-full flex items-center justify-between py-3 border-t border-[#1a1a1a]">
+        <span class="text-xs tracking-widest uppercase" style="color: var(--text-muted);">Today's Votes</span>
+        <svg id="logArrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--text-muted); transition: transform 0.3s ease;">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      
+      <div id="logPanel" class="hidden-panel">
+        <div id="logList" class="py-2">
+          <div class="no-sessions text-center py-6 text-sm">No votes cast today</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center">
+      <span id="dailyQuote" class="text-xs italic" style="color: var(--text-muted);"></span>
+    </footer>
+  </div>
+
+  <!-- Abandon Reason Modal -->
+  <div id="reasonModal" class="reason-modal">
+    <div class="w-full max-w-xs px-6">
+      <h3 class="text-sm font-medium text-center mb-6 tracking-wider uppercase" style="color: var(--text-secondary);">Why skip this vote?</h3>
+      <div class="flex flex-col gap-3">
+        <button class="reason-btn py-3 px-4 rounded-sm text-sm" data-reason="resistance">Resistance won today</button>
+        <button class="reason-btn py-3 px-4 rounded-sm text-sm" data-reason="interruption">External interruption</button>
+        <button class="reason-btn py-3 px-4 rounded-sm text-sm" data-reason="complete">Vote already cast</button>
+        <button class="reason-btn py-3 px-4 rounded-sm text-sm" data-reason="other">Other</button>
+      </div>
+      <button id="cancelAbandon" class="w-full mt-4 py-3 text-xs tracking-wider uppercase" style="color: var(--text-muted);">
+        Cancel — Keep Voting
+      </button>
+    </div>
+  </div>
+
+  <!-- Settings Panel -->
+  <div id="settingsPanel" class="settings-panel">
+    <div class="flex items-center justify-between py-6">
+      <h2 class="text-sm font-medium tracking-widest uppercase" style="color: var(--text-primary);">System Settings</h2>
+      <button id="closeSettings" class="p-2 -mr-2" style="color: var(--text-muted);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto space-y-8">
+      <!-- Identity Edit -->
+      <div>
+        <label class="text-xs tracking-widest uppercase block mb-4" style="color: var(--text-muted);">Your Identity</label>
+        <input 
+          type="text" 
+          id="settingsIdentity" 
+          class="w-full bg-transparent text-sm py-3 px-4 border border-[#262626] rounded-sm focus:border-[#737373] outline-none transition-colors"
+          style="color: var(--text-primary); caret-color: var(--accent);"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        >
+        <p class="text-xs mt-2" style="color: var(--text-muted);">Change who you are becoming.</p>
+      </div>
+
+      <!-- Duration Setting -->
+      <div>
+        <label class="text-xs tracking-widest uppercase block mb-4" style="color: var(--text-muted);">Vote Duration</label>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-2xl font-mono font-light" id="durationValue">25</span>
+          <span class="text-xs" style="color: var(--text-muted);">minutes</span>
+        </div>
+        <input type="range" id="durationSlider" min="5" max="90" step="5" value="25" class="slider w-full">
+        <div class="flex justify-between mt-2 text-xs" style="color: var(--text-muted);">
+          <span>5m</span>
+          <span>90m</span>
+        </div>
+        <p class="text-xs mt-2" style="color: var(--text-muted);">Small votes compound. Even 5 minutes counts.</p>
+      </div>
+
+      <!-- Daily Goal -->
+      <div>
+        <label class="text-xs tracking-widest uppercase block mb-4" style="color: var(--text-muted);">Daily Votes</label>
+        <div class="flex items-center gap-4">
+          <button class="goal-btn btn-ghost py-2 px-4 text-sm rounded-sm" data-goal="2">2</button>
+          <button class="goal-btn btn-ghost py-2 px-4 text-sm rounded-sm" data-goal="3">3</button>
+          <button class="goal-btn btn-ghost py-2 px-4 text-sm rounded-sm active" data-goal="4" style="border-color: var(--accent); color: var(--text-primary);">4</button>
+        </div>
+      </div>
+
+      <!-- Data Management -->
+      <div>
+        <label class="text-xs tracking-widest uppercase block mb-4" style="color: var(--text-muted);">System Data</label>
+        <div class="flex flex-col gap-3">
+          <button id="exportBtn" class="btn-ghost py-3 px-4 text-sm rounded-sm text-left">
+            Export Backup (JSON)
+          </button>
+          <button id="importBtn" class="btn-ghost py-3 px-4 text-sm rounded-sm text-left">
+            Import Backup
+          </button>
+          <button id="resetIdentityBtn" class="btn-ghost py-3 px-4 text-sm rounded-sm text-left" style="color: var(--danger); border-color: var(--danger); opacity: 0.5;">
+            Reset Identity
+          </button>
+          <button id="clearBtn" class="btn-ghost py-3 px-4 text-sm rounded-sm text-left" style="color: var(--danger); border-color: var(--danger); opacity: 0.5;">
+            Clear All Data
+          </button>
+        </div>
+        <input type="file" id="importFile" accept=".json" class="hidden">
+      </div>
+
+      <!-- About -->
+      <div class="pt-4">
+        <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+          Atomic is a system for casting daily votes for the person you wish to become. No goals. No guilt. Just compound identity.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // ATOMIC APP — Identity-Based Habit System
+    // Based on: Atomic Habits by James Clear
+    // Principles: Systems > Goals, Identity > Outcomes
+    // ============================================
+    
+    const STORAGE_KEY = 'atomic_system_v1';
+    const DEFAULT_DURATION = 25;
+    const MAX_BLOCKS = 4;
+    
+    const quotes = [
+      "You do not rise to the level of your goals. You fall to the level of your systems.",
+      "Every action you take is a vote for the type of person you wish to become.",
+      "The most powerful outcomes are delayed.",
+      "Success is the product of daily habits—not once-in-a-lifetime transformations.",
+      "Good habits make time your ally.",
+      "You are not born with preset beliefs. Every belief is learned and conditioned through experience.",
+      "The goal is not to run a marathon. The goal is to become a runner.",
+      "When nothing seems to help, I go and look at a stonecutter hammering away at his rock.",
+      "Habits are the compound interest of self-improvement.",
+      "Small changes often appear to make no difference until you cross a critical threshold."
+    ];
+
+    const plateauMessages = [
+      "The most powerful outcomes are delayed.",
+      "Your work is not wasted; it is just being stored.",
+      "All big things come from small beginnings.",
+      "Mastery requires patience.",
+      "The Plateau of Latent Potential is where real growth happens."
+    ];
+
+    // State
+    let state = {
+      identity: '',
+      sessions: [],
+      settings: {
+        duration: DEFAULT_DURATION,
+        dailyGoal: 4
+      },
+      timer: {
+        active: false,
+        startTime: null,
+        endTime: null,
+        remaining: 0,
+        intent: '',
+        intervalId: null
+      },
+      firstLaunch: true
+    };
+
+    // DOM Elements
+    const onboardingPanel = document.getElementById('onboardingPanel');
+    const app = document.getElementById('app');
+    const identityInput = document.getElementById('identityInput');
+    const startJourneyBtn = document.getElementById('startJourneyBtn');
+    const identityBadge = document.getElementById('identityBadge');
+    const identityLabel = document.getElementById('identityLabel');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerStatus = document.getElementById('timerStatus');
+    const progressCircle = document.getElementById('progressCircle');
+    const startBtn = document.getElementById('startBtn');
+    const abandonBtn = document.getElementById('abandonBtn');
+    const intentInput = document.getElementById('intentInput');
+    const intentSection = document.getElementById('intentSection');
+    const identityReminder = document.getElementById('identityReminder');
+    const activeInfo = document.getElementById('activeInfo');
+    const activeIntent = document.getElementById('activeIntent');
+    const dots = [
+      document.getElementById('dot0'),
+      document.getElementById('dot1'),
+      document.getElementById('dot2'),
+      document.getElementById('dot3')
+    ];
+    const logList = document.getElementById('logList');
+    const toggleLog = document.getElementById('toggleLog');
+    const logPanel = document.getElementById('logPanel');
+    const logArrow = document.getElementById('logArrow');
+    const reasonModal = document.getElementById('reasonModal');
+    const cancelAbandon = document.getElementById('cancelAbandon');
+    const totalDays = document.getElementById('totalDays');
+    const totalVotes = document.getElementById('totalVotes');
+    const plateauMessage = document.getElementById('plateauMessage');
+    const dailyQuote = document.getElementById('dailyQuote');
+    const settingsBtn = document.getElementById('settingsBtn');
+    const settingsPanel = document.getElementById('settingsPanel');
+    const closeSettings = document.getElementById('closeSettings');
+    const settingsIdentity = document.getElementById('settingsIdentity');
+    const durationSlider = document.getElementById('durationSlider');
+    const durationValue = document.getElementById('durationValue');
+    const goalBtns = document.querySelectorAll('.goal-btn');
+    const exportBtn = document.getElementById('exportBtn');
+    const importBtn = document.getElementById('importBtn');
+    const importFile = document.getElementById('importFile');
+    const clearBtn = document.getElementById('clearBtn');
+    const resetIdentityBtn = document.getElementById('resetIdentityBtn');
+
+    // Circle circumference = 2 * PI * 110 ≈ 691.15
+    const CIRCUMFERENCE = 691.15;
+
+    // ============================================
+    // Persistence
+    // ============================================
+    
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.identity !== undefined) state.identity = parsed.identity;
+          if (parsed.sessions && Array.isArray(parsed.sessions)) {
+            state.sessions = parsed.sessions;
+          }
+          if (parsed.settings) {
+            state.settings = { ...state.settings, ...parsed.settings };
+          }
+          if (parsed.firstLaunch !== undefined) state.firstLaunch = parsed.firstLaunch;
+        }
+      } catch (e) {
+        console.error('Failed to load state:', e);
+      }
+      
+      // Clean old sessions (keep last 90 days)
+      const cutoff = Date.now() - (90 * 24 * 60 * 60 * 1000);
+      state.sessions = state.sessions.filter(s => s.timestamp > cutoff);
+      
+      cleanOldSessions();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          identity: state.identity,
+          sessions: state.sessions,
+          settings: state.settings,
+          firstLaunch: state.firstLaunch
+        }));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+        alert('Storage full. Export and clear data to continue.');
+      }
+    }
+
+    function cleanOldSessions() {
+      const today = new Date().toDateString();
+      state.sessions = state.sessions.filter(s => {
+        if (s.completed) return true;
+        const sessionDate = new Date(s.timestamp).toDateString();
+        return sessionDate === today;
+      });
+      saveState();
+    }
+
+    // ============================================
+    // Onboarding
+    // ============================================
+    
+    function showOnboarding() {
+      onboardingPanel.classList.remove('hidden');
+      app.classList.add('hidden');
+    }
+
+    function hideOnboarding() {
+      onboardingPanel.classList.add('hidden');
+      app.classList.remove('hidden');
+      state.firstLaunch = false;
+      saveState();
+      updateIdentityUI();
+      updateCompoundStats();
+    }
+
+    function updateIdentityUI() {
+      if (state.identity) {
+        identityBadge.classList.remove('hidden');
+        identityLabel.textContent = `I am a ${state.identity}`;
+        settingsIdentity.value = state.identity;
+      }
+    }
+
+    // ============================================
+    // Compound Stats (Plateau-Aware)
+    // ============================================
+    
+    function updateCompoundStats() {
+      // Total unique days with at least one session
+      const uniqueDays = new Set(
+        state.sessions.map(s => new Date(s.timestamp).toDateString())
+      ).size;
+      
+      // Total completed sessions (votes cast)
+      const votes = state.sessions.filter(s => s.completed).length;
+      
+      totalDays.textContent = uniqueDays;
+      totalVotes.textContent = votes;
+      
+      // Rotate plateau message based on day of month
+      const dayOfMonth = new Date().getDate();
+      plateauMessage.textContent = `"${plateauMessages[dayOfMonth % plateauMessages.length]}"`;
+    }
+
+    // ============================================
+    // Timer Logic
+    // ============================================
+    
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function updateProgress(remaining, total) {
+      const offset = CIRCUMFERENCE - (remaining / total) * CIRCUMFERENCE;
+      progressCircle.style.strokeDashoffset = offset;
+      progressCircle.style.opacity = remaining / total < 0.1 ? '0.6' : '0.3';
+    }
+
+    function startTimer() {
+      const intent = intentInput.value.trim();
+      if (!intent) {
+        intentInput.focus();
+        intentInput.style.borderColor = 'var(--danger)';
+        setTimeout(() => {
+          intentInput.style.borderColor = '';
+        }, 1000);
+        return;
+      }
+
+      const durationMs = state.settings.duration * 60 * 1000;
+      const now = Date.now();
+      
+      state.timer = {
+        active: true,
+        startTime: now,
+        endTime: now + durationMs,
+        remaining: state.settings.duration * 60,
+        intent: intent,
+        intervalId: null
+      };
+
+      // UI Updates
+      startBtn.classList.add('hidden');
+      abandonBtn.classList.remove('hidden');
+      intentSection.classList.add('hidden');
+      identityReminder.classList.remove('hidden');
+      activeInfo.classList.remove('hidden');
+      activeIntent.textContent = intent;
+      timerStatus.textContent = 'System Active';
+      timerStatus.style.color = 'var(--accent)';
+      progressCircle.style.opacity = '0.3';
+      
+      // Prevent screen sleep
+      if ('wakeLock' in navigator) {
+        navigator.wakeLock.request('screen').catch(() => {});
+      }
+
+      // Timer loop using Date.now() for accuracy
+      state.timer.intervalId = setInterval(() => {
+        const now = Date.now();
+        const remaining = Math.max(0, Math.ceil((state.timer.endTime - now) / 1000));
+        state.timer.remaining = remaining;
+        
+        timerDisplay.textContent = formatTime(remaining);
+        updateProgress(remaining, state.settings.duration * 60);
+        
+        if (remaining <= 0) {
+          completeTimer();
+        }
+      }, 250);
+    }
+
+    function completeTimer() {
+      clearInterval(state.timer.intervalId);
+      
+      const session = {
+        id: Date.now(),
+        timestamp: state.timer.startTime,
+        duration: state.settings.duration,
+        elapsed: state.settings.duration,
+        intent: state.timer.intent,
+        completed: true,
+        reason: null
+      };
+      
+      state.sessions.push(session);
+      saveState();
+      
+      resetTimerUI();
+      updateDots();
+      renderLog();
+      updateCompoundStats();
+      
+      if (navigator.vibrate) {
+        navigator.vibrate([100, 50, 100, 50, 200]);
+      }
+    }
+
+    function abandonTimer(reason) {
+      clearInterval(state.timer.intervalId);
+      
+      const elapsed = Math.floor((Date.now() - state.timer.startTime) / 1000);
+      const session = {
+        id: Date.now(),
+        timestamp: state.timer.startTime,
+        duration: state.settings.duration,
+        elapsed: Math.max(0, elapsed),
+        intent: state.timer.intent,
+        completed: false,
+        reason: reason
+      };
+      
+      state.sessions.push(session);
+      saveState();
+      
+      resetTimerUI();
+      updateDots();
+      renderLog();
+      updateCompoundStats();
+      
+      if (navigator.vibrate) {
+        navigator.vibrate(50);
+      }
+    }
+
+    function resetTimerUI() {
+      state.timer.active = false;
+      state.timer.intervalId = null;
+      
+      timerDisplay.textContent = formatTime(state.settings.duration * 60);
+      timerStatus.textContent = 'Ready';
+      timerStatus.style.color = 'var(--text-muted)';
+      progressCircle.style.strokeDashoffset = '0';
+      progressCircle.style.opacity = '0.3';
+      
+      startBtn.classList.remove('hidden');
+      abandonBtn.classList.add('hidden');
+      intentSection.classList.remove('hidden');
+      identityReminder.classList.add('hidden');
+      activeInfo.classList.add('hidden');
+      intentInput.value = '';
+    }
+
+    // ============================================
+    // UI Updates
+    // ============================================
+    
+    function updateDots() {
+      const today = new Date().toDateString();
+      const todayCompleted = state.sessions.filter(s => {
+        return s.completed && new Date(s.timestamp).toDateString() === today;
+      }).length;
+      
+      dots.forEach((dot, i) => {
+        if (i < todayCompleted) {
+          dot.classList.add('filled');
+        } else {
+          dot.classList.remove('filled');
+        }
+      });
+    }
+
+    function renderLog() {
+      const today = new Date().toDateString();
+      const todaySessions = state.sessions.filter(s => {
+        return new Date(s.timestamp).toDateString() === today;
+      }).sort((a, b) => b.timestamp - a.timestamp);
+
+      if (todaySessions.length === 0) {
+        logList.innerHTML = '<div class="no-sessions text-center py-6 text-sm">No votes cast today</div>';
+        return;
+      }
+
+      logList.innerHTML = todaySessions.map(session => {
+        const time = new Date(session.timestamp).toLocaleTimeString('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        });
+        
+        const statusColor = session.completed ? 'var(--success)' : 'var(--neutral)';
+        const statusText = session.completed ? 'Vote cast' : (session.reason ? `Skipped — ${session.reason}` : 'Skipped');
+        const opacity = session.completed ? '1' : '0.5';
+        
+        return `
+          <div class="session-row py-3 px-2" style="opacity: ${opacity};">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs" style="color: var(--text-secondary);">${time}</span>
+              <span class="text-xs" style="color: ${statusColor};">${statusText}</span>
+            </div>
+            <div class="text-sm" style="color: var(--text-primary);">${session.intent}</div>
+            <div class="text-xs mt-1" style="color: var(--text-muted);">
+              ${Math.floor(session.elapsed / 60)}m ${session.elapsed % 60}s / ${session.duration}m
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setDailyQuote() {
+      const today = new Date().getDate();
+      dailyQuote.textContent = `"${quotes[today % quotes.length]}"`;
+    }
+
+    // ============================================
+    // Settings
+    // ============================================
+    
+    function openSettings() {
+      durationSlider.value = state.settings.duration;
+      durationValue.textContent = state.settings.duration;
+      settingsIdentity.value = state.identity;
+      
+      goalBtns.forEach(btn => {
+        const goal = parseInt(btn.dataset.goal);
+        if (goal === state.settings.dailyGoal) {
+          btn.style.borderColor = 'var(--accent)';
+          btn.style.color = 'var(--text-primary)';
+        } else {
+          btn.style.borderColor = '';
+          btn.style.color = '';
+        }
+      });
+      
+      settingsPanel.classList.add('open');
+    }
+
+    function closeSettingsPanel() {
+      settingsPanel.classList.remove('open');
+    }
+
+    // ============================================
+    // Data Export/Import
+    // ============================================
+    
+    function exportData() {
+      const dataStr = JSON.stringify({
+        identity: state.identity,
+        sessions: state.sessions,
+        settings: state.settings,
+        exportedAt: new Date().toISOString()
+      }, null, 2);
+      
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `atomic-backup-${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.sessions && Array.isArray(data.sessions)) {
+            state.sessions = data.sessions;
+            if (data.identity) state.identity = data.identity;
+            if (data.settings) {
+              state.settings = { ...state.settings, ...data.settings };
+            }
+            saveState();
+            updateIdentityUI();
+            updateDots();
+            renderLog();
+            updateCompoundStats();
+            alert('System restored successfully.');
+          } else {
+            alert('Invalid backup file.');
+          }
+        } catch (err) {
+          alert('Failed to parse backup file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ============================================
+    // Event Listeners
+    // ============================================
+    
+    startJourneyBtn.addEventListener('click', () => {
+      const identity = identityInput.value.trim();
+      if (!identity) {
+        identityInput.focus();
+        identityInput.style.borderColor = 'var(--danger)';
+        setTimeout(() => {
+          identityInput.style.borderColor = '';
+        }, 1000);
+        return;
+      }
+      state.identity = identity;
+      saveState();
+      hideOnboarding();
+    });
+    
+    startBtn.addEventListener('click', startTimer);
+    
+    abandonBtn.addEventListener('click', () => {
+      reasonModal.classList.add('active');
+    });
+    
+    cancelAbandon.addEventListener('click', () => {
+      reasonModal.classList.remove('active');
+    });
+    
+    document.querySelectorAll('.reason-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const reason = btn.dataset.reason;
+        reasonModal.classList.remove('active');
+        abandonTimer(reason);
+      });
+    });
+    
+    toggleLog.addEventListener('click', () => {
+      logPanel.classList.toggle('open');
+      logArrow.style.transform = logPanel.classList.contains('open') ? 'rotate(180deg)' : '';
+    });
+    
+    settingsBtn.addEventListener('click', openSettings);
+    closeSettings.addEventListener('click', closeSettingsPanel);
+    
+    settingsIdentity.addEventListener('change', (e) => {
+      const newIdentity = e.target.value.trim();
+      if (newIdentity) {
+        state.identity = newIdentity;
+        saveState();
+        updateIdentityUI();
+      }
+    });
+    
+    durationSlider.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value);
+      state.settings.duration = val;
+      durationValue.textContent = val;
+      if (!state.timer.active) {
+        timerDisplay.textContent = formatTime(val * 60);
+      }
+      saveState();
+    });
+    
+    goalBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const goal = parseInt(btn.dataset.goal);
+        state.settings.dailyGoal = goal;
+        goalBtns.forEach(b => {
+          b.style.borderColor = '';
+          b.style.color = '';
+        });
+        btn.style.borderColor = 'var(--accent)';
+        btn.style.color = 'var(--text-primary)';
+        saveState();
+      });
+    });
+    
+    exportBtn.addEventListener('click', exportData);
+    importBtn.addEventListener('click', () => importFile.click());
+    importFile.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        importData(e.target.files[0]);
+        e.target.value = '';
+      }
+    });
+    
+    resetIdentityBtn.addEventListener('click', () => {
+      if (confirm('Reset your identity? This will show the onboarding screen again.')) {
+        state.identity = '';
+        state.firstLaunch = true;
+        saveState();
+        showOnboarding();
+        closeSettingsPanel();
+      }
+    });
+    
+    clearBtn.addEventListener('click', () => {
+      if (confirm('Permanently delete all votes and settings? This cannot be undone.')) {
+        state.sessions = [];
+        state.settings = { duration: DEFAULT_DURATION, dailyGoal: 4 };
+        state.identity = '';
+        state.firstLaunch = true;
+        saveState();
+        showOnboarding();
+        closeSettingsPanel();
+      }
+    });
+    
+    // Prevent zoom on double-tap
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', (e) => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, false);
+
+    // ============================================
+    // Init
+    // ============================================
+    
+    loadState();
+    
+    if (state.firstLaunch || !state.identity) {
+      showOnboarding();
+    } else {
+      app.classList.remove('hidden');
+      updateIdentityUI();
+      updateCompoundStats();
+    }
+    
+    updateDots();
+    renderLog();
+    setDailyQuote();
+    
+    timerDisplay.textContent = formatTime(state.settings.duration * 60);
+    
+    // Check for interrupted session on load
+    if (state.timer.active) {
+      const session = state.sessions.find(s => !s.completed && Math.abs(s.timestamp - state.timer.startTime) < 1000);
+      if (session) {
+        session.completed = false;
+        session.reason = 'interruption';
+        saveState();
+      }
+      resetTimerUI();
+    }
+
+    // Daily reset check
+    const lastCheck = localStorage.getItem('atomic_last_check');
+    const today = new Date().toDateString();
+    if (lastCheck !== today) {
+      localStorage.setItem('atomic_last_check', today);
+      cleanOldSessions();
+      setDailyQuote();
+    }
+  </script>
+</body>
+</html>
