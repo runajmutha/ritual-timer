@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cast daily votes for the person you wish to become. Identity-based deep work timer with streak tracking, analytics, and achievements.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Atomic">
+  <title>Atomic Timer — Identity System</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230a0a0a' width='192' height='192'/><circle cx='96' cy='96' r='80' fill='none' stroke='%23d4d4d4' stroke-width='8'/><text x='96' y='106' text-anchor='middle' fill='%23e5e5e5' font-size='64' font-family='JetBrains Mono' font-weight='300'>25</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230a0a0a' width='192' height='192'/><circle cx='96' cy='96' r='80' fill='none' stroke='%23d4d4d4' stroke-width='8'/><text x='96' y='106' text-anchor='middle' fill='%23e5e5e5' font-size='64' font-family='JetBrains Mono' font-weight='300'>25</text></svg>">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; background: #0a0a0a; color: #e5e5e5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif; }
+    body { display: flex; align-items: center; justify-content: center; }
+    .container { text-align: center; padding: 40px 20px; max-width: 600px; }
+    h1 { font-size: 3em; margin-bottom: 20px; letter-spacing: -0.02em; }
+    .emoji { font-size: 4em; margin-bottom: 20px; display: block; }
+    p { font-size: 1.1em; line-height: 1.6; color: #737373; margin: 16px 0; }
+    .buttons { margin-top: 40px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { padding: 12px 24px; border-radius: 4px; border: 1px solid #404040; background: #1a1a1a; color: #e5e5e5; cursor: pointer; font-size: 1em; transition: all 0.2s; text-decoration: none; display: inline-block; }
+    .btn:hover { background: #262626; border-color: #737373; }
+    .btn.primary { background: #262626; border-color: #d4d4d4; }
+    .features { text-align: left; margin-top: 50px; display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .feature { padding: 20px; background: #111111; border: 1px solid #262626; border-radius: 4px; }
+    .feature-title { font-weight: 600; font-size: 1.1em; margin-bottom: 8px; }
+    .feature-desc { color: #737373; font-size: 0.95em; line-height: 1.5; }
+    .badge { display: inline-block; padding: 4px 8px; margin: 2px; border-radius: 3px; background: #1a1a1a; font-size: 0.85em; color: #d4d4d4; }
+    footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid #262626; color: #404040; font-size: 0.9em; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 40px 0; }
+    .compare-card { padding: 20px; background: #111111; border: 1px solid #262626; border-radius: 4px; text-align: left; }
+    .compare-card h3 { margin-bottom: 12px; font-size: 1.1em; }
+    .compare-card ul { list-style: none; }
+    .compare-card li { padding: 4px 0; font-size: 0.9em; color: #737373; }
+    .compare-card li:before { content: '✓ '; color: #3a5f3a; font-weight: bold; margin-right: 8px; }
+    @media (max-width: 640px) {
+      .container { padding: 30px 16px; }
+      h1 { font-size: 2em; }
+      .emoji { font-size: 3em; }
+      .buttons { flex-direction: column; }
+      .btn { width: 100%; }
+      .compare { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="emoji">⏱️</span>
+    <h1>Atomic Timer</h1>
+    <p><strong>Identity-Based Deep Work System</strong></p>
+    <p style="color: #404040; font-size: 0.95em;">
+      Cast daily votes for the person you wish to become.<br>
+      Built on James Clear's <em>Atomic Habits</em> principles.
+    </p>
+
+    <div class="buttons">
+      <a href="rk_enhanced.html" class="btn primary">🚀 Launch App (Full Version)</a>
+      <a href="rk.html" class="btn">📱 Original Version</a>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-title">🔥 Core Features</div>
+        <div class="feature-desc">
+          <span class="badge">Customizable Timer</span>
+          <span class="badge">Streak Tracking</span>
+          <span class="badge">Daily Votes</span>
+          <span class="badge">Session Log</span>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-title">📊 Advanced Analytics</div>
+        <div class="feature-desc">
+          <span class="badge">Weekly Stats</span>
+          <span class="badge">Monthly Progress</span>
+          <span class="badge">Achievements</span>
+          <span class="badge">Peak Time</span>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-title">⚡ Optimizations</div>
+        <div class="feature-desc">
+          <span class="badge">Quick 5min Timer</span>
+          <span class="badge">Sound Notifications</span>
+          <span class="badge">Offline Support</span>
+          <span class="badge">PWA Ready</span>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-title">💾 Data & Privacy</div>
+        <div class="feature-desc">
+          <span class="badge">Local Storage</span>
+          <span class="badge">No Cloud Sync</span>
+          <span class="badge">Export/Import</span>
+          <span class="badge">90-Day Retention</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 50px; font-size: 1.5em;">Version Comparison</h2>
+    <div class="compare">
+      <div class="compare-card">
+        <h3>📱 Original (rk.html)</h3>
+        <ul>
+          <li>Core timer & voting</li>
+          <li>Daily tracking</li>
+          <li>Settings & backup</li>
+          <li>Lightweight (43KB)</li>
+          <li>Mobile-first design</li>
+        </ul>
+      </div>
+      <div class="compare-card">
+        <h3>🚀 Enhanced (rk_enhanced.html)</h3>
+        <ul>
+          <li>Everything in Original</li>
+          <li>Streak Tracking 🔥</li>
+          <li>Analytics Dashboard 📊</li>
+          <li>Quick 5min Timer ⚡</li>
+          <li>Achievement Badges 🎯</li>
+          <li>Sound Notifications 🔊</li>
+          <li>Full-featured (48KB)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="background: #111111; border: 1px solid #262626; border-radius: 4px; padding: 20px; margin-top: 40px; text-align: left;">
+      <h3 style="margin-bottom: 12px;">📱 Install as Mobile App</h3>
+      <p style="color: #737373; font-size: 0.95em; line-height: 1.6;">
+        <strong>iOS:</strong> Open the app → Share → Add to Home Screen<br>
+        <strong>Android:</strong> Open the app → Menu → Install App<br>
+        <strong>Desktop:</strong> Use "Install" button in your browser
+      </p>
+    </div>
+
+    <div style="background: #111111; border: 1px solid #262626; border-radius: 4px; padding: 20px; margin-top: 20px; text-align: left;">
+      <h3 style="margin-bottom: 12px;">⚡ Quick Start</h3>
+      <ol style="color: #737373; font-size: 0.95em; line-height: 1.8;">
+        <li><strong>Define Identity:</strong> "Who am I becoming?" (writer, coder, artist...)</li>
+        <li><strong>Cast Votes:</strong> Each session = a vote for that identity</li>
+        <li><strong>Build Streaks:</strong> Consistency compounds over time</li>
+        <li><strong>Track Progress:</strong> Watch your stats grow in Analytics</li>
+      </ol>
+    </div>
+
+    <div style="background: #111111; border: 1px solid #262626; border-radius: 4px; padding: 20px; margin-top: 20px; text-align: left;">
+      <h3 style="margin-bottom: 12px;">🎯 Achievement Badges</h3>
+      <p style="color: #737373; margin: 8px 0;">
+        <strong>🎯 First Vote</strong> — 1+ vote completed<br>
+        <strong>🔥 On Fire</strong> — 5+ votes in a week<br>
+        <strong>👑 Legend</strong> — 10+ votes in a week<br>
+        <strong>💪 Weekly Warrior</strong> — 7+ active days in a month<br>
+        <strong>💎 Unbreakable</strong> — 20+ active days in a month
+      </p>
+    </div>
+
+    <footer>
+      <p>
+        Based on <strong>Atomic Habits</strong> by James Clear<br>
+        Built with ❤️ — <a href="https://github.com/runajmutha/ritual-timer" style="color: #d4d4d4; text-decoration: none;">View on GitHub</a> — <a href="README.md" style="color: #d4d4d4; text-decoration: none;">Read Docs</a>
+      </p>
+      <p style="margin-top: 12px;">
+        Identity > Outcomes • Systems > Goals • Compound Growth
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Register service worker for offline support
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
